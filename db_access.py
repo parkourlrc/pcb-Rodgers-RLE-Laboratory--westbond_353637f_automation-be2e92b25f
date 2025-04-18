@@ -1,0 +1,135 @@
+"""
+As part of the effort to automate the "Westbond MODEL 353637F Automatic Gantry Large Area, Triple - Convertible, Wire Bonder"
+in the 5th-floor packaging lab in MIT.nano, this database access file serves to manipulate existing data based on user input, 
+which will ultimately be fed to the machine. The Python package used is pyodbc.
+"""
+import pyodbc
+
+class dBAccess:
+    """
+    Example file path: C:\\Users\\name\\Downloads\\JPELLE_TEST.mdb
+    """
+    def __init__(self, file_path):
+        self.file_path = file_path
+
+        self.tables = ["Bond Aligns", "Bonds", "Channels", "Chip Aligns", "Chips", "Copies", "Data Flags", "Device Variables", "Patterns", "Type Bond Data", "Wires", "Wire Types"]
+
+        self.conn_str = self.form_conn_str()
+        self.connect()
+    
+
+    def form_conn_str(self):
+        return (
+            r"DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};"
+            f"DBQ={self.file_path};"
+        )
+    
+
+    def connect(self):
+        try:
+            self.conn = pyodbc.connect(self.conn_str)
+            self.cursor = self.conn.cursor()
+            print("Connected successfully!")
+        except pyodbc.Error as e:
+            print(f"Error connecting to database: {e}")
+
+
+    def close(self):
+        self.conn.close()
+        print("Connection terminated!")
+
+
+    def columns(self, table):
+        self.cursor.execute(f"SELECT * FROM {table}")
+        return [column[0] for column in self.cursor.description]
+    
+
+    def read_table(self, table):
+        rows = self.cursor.execute(f"SELECT * FROM {table}").fetchall()
+        print(self.columns(table))
+        for row in rows:
+            print(row)
+
+
+    def read_row(self, table, row_ind=None, row_val1=None, row_val2=None):
+        if row_ind is None and row_val1 is None and row_val2 is None:
+            print("No row specified.")
+        else:
+            columns = self.columns(table)
+            print(columns)
+            row = None
+            if row_ind is not None:
+                # row = self.cursor.execute(f"SELECT * FROM {table} OFFSET {row_ind}").fetchall()
+                # sql_str = f"""
+                #             SELECT * FROM (
+                #                 SELECT *, ROW_NUMBER() OVER (ORDER BY {columns[0]}) as row_num
+                #                 FROM {table}
+                #             ) AS numbered_rows
+                #             WHERE row_num = {row_ind};
+                #             """
+                pass
+            elif row_val1 is not None and row_val2 is not None:
+                row = self.cursor.execute(f"SELECT * FROM {table} WHERE {columns[0]} = {row_val1} AND {columns[1]} = {row_val2}").fetchall()
+            elif row_val1 is not None:
+                row = self.cursor.execute(f"SELECT * FROM {table} WHERE {columns[0]} = {row_val1}").fetchall()
+            elif row_val2 is not None:
+                row = self.cursor.execute(f"SELECT * FROM {table} WHERE {columns[1]} = {row_val2}").fetchall()
+            print(row)
+
+
+    def read_col(self, table, column):
+        col = self.cursor.execute(f"SELECT {column} FROM {table};").fetchall()
+        print(col)
+
+
+    def read_cell(self, table, column, row_val1=None, row_val2=None):
+        columns = self.columns(table)
+        if row_val1 is not None and row_val2 is not None:
+            cell = self.cursor.execute(f"SELECT {column} FROM {table} WHERE {columns[0]} = {row_val1} AND {columns[1]} = {row_val2}").fetchall()
+        elif row_val1 is not None:
+            cell = self.cursor.execute(f"SELECT {column} FROM {table} WHERE {columns[0]} = {row_val1}").fetchall()
+        elif row_val2 is not None:
+            cell = self.cursor.execute(f"SELECT {column} FROM {table} WHERE {columns[1]} = {row_val2}").fetchall()
+        print(cell)
+        
+
+    def write_cell(self, table, column, updated_val, row_val1=None, row_val2=None):
+        columns = self.columns(table)
+        if row_val1 is not None and row_val2 is not None:
+            self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[0]} = {row_val1} AND {columns[1]} = {row_val2};")
+        elif row_val1 is not None:
+            self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[0]} = {row_val1};")
+        elif row_val2 is not None:
+            self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[1]} = {row_val2};")
+        self.conn.commit()
+
+
+    def write_row(self, table, updated_vals, row_val1=None, row_val2=None):
+        columns = self.columns(table)
+        placeholders = ", ".join(["?"] * len(columns))
+        update_pairs = ", ".join([f"{col} = ?" for col in columns])
+
+        if row_val1 is not None and row_val2 is not None:
+            self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[0]} = ? AND {columns[1]} = ?", (*updated_vals, row_val1, row_val2))
+        elif row_val1 is not None:
+            self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[0]} = ?", (*updated_vals, row_val1))
+        elif row_val2 is not None:
+            self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[1]} = ?", (*updated_vals, row_val2))
+        else:
+            column_names = ", ".join(columns)
+            self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
+        self.conn.commit()
+
+
+### Example ###
+dB = dBAccess("C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb")
+
+# dB.read_table("Bonds")
+
+# dB.read_row("Bonds", row_val1=42, row_val2=1)
+# dB.read_col("Bonds", "Bond_ID")
+# dB.read_cell("Bonds", "Bond_ID", row_val1=0, row_val2=1)
+# tup = (42, 2, 3, 12, None)
+# dB.write_row("Bonds", tup, row_val1=42, row_val2=2)
+dB.read_row("Bonds", row_val1=42)
+dB.close()
