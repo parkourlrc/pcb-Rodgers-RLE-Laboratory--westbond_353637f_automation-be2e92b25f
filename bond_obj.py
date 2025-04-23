@@ -7,3 +7,8 @@ from ref_coord import refCoord
 
 class Bond(refCoord):
     pass
+    # define bond characteristics: location, bondpad connections, order of placement, between which chips, etc.
+
+    # update, create, delete bond object in database
+
+    # 
