@@ -184,8 +184,11 @@ class gdsSearch():
 
     def query_target(self):
         '''
-        Searches a queried layout with a query layout. Returns a dictionary mapping the overlapping shapes to a list of their vertex points in dbu (tuple).
+        Searches a queried layout with a query layout. Returns a dictionary mapping tuples of points to their corresponding shape objects
+        from the queried layout where there is an exact match with shapes in the query layout based on dimensions and orientation.
         '''
+        shapes = {}
+        
         # Get the top cell of each layout
         top_cell1 = self.flat_queried_layout.top_cell()
         top_cell2 = self.query_layout.top_cell()
@@ -195,81 +198,76 @@ class gdsSearch():
             # Find matching layer in query_layout
             for layer2_info in self.query_layout.layer_infos():
                 if (layer1_info.layer == layer2_info.layer) and (layer1_info.datatype == layer2_info.datatype):
-                    # Found a matching layer
-                    # print(f"Matching layers found: Layer Number={layer1_info.layer}, Data Type={layer1_info.datatype}")
-
                     idx1 = self.flat_queried_layout.layer_infos().index(layer1_info)
                     idx2 = self.query_layout.layer_infos().index(layer1_info)
 
-                    # Create regions and perform overlap check
-                    region2 = pya.Region() #Initialize an empty region
-                    for shape in top_cell2.shapes(idx2): #Iterate through all shapes in the layer.
-                        if shape.layer_info.datatype == layer2_info.datatype: #Check the datatype.
-                            #Convert shape to region based on its type
-                            if shape.is_polygon():
-                                region2.insert(shape.polygon)
-                            elif shape.is_box():
-                                region2.insert(shape.box)
-                            else:
-                                continue
-                    region2.merge() #Merge the shapes within region2.
+                    # First, get all shapes from the query layout
+                    query_shapes = []
+                    for shape2 in top_cell2.shapes(idx2):
+                        if shape2.layer_info.datatype != layer2_info.datatype:
+                            continue
 
-                    shapes = {}
-                    for cell1 in self.flat_queried_layout.each_cell():
-                        for shape1 in cell1.each_shape(idx1):
-                            if shape1.layer_info.datatype != layer1_info.datatype:
-                                continue #skip shapes with incorrect data type.
-                            # Convert shape to region based on its type
-                            if shape1.is_polygon():
-                                shape_region = pya.Region(shape1.polygon)
-                            elif shape1.is_box():
-                                shape_region = pya.Region(shape1.box)
-                            else:
-                                continue
+                        if shape2.is_polygon():
+                            bbox2 = shape2.polygon.bbox()
+                        elif shape2.is_box():
+                            bbox2 = shape2.box.bbox()
+                        else:
+                            continue
 
-                            # Check for overlap using boolean intersection
-                            intersection_region = region2 & shape_region
-                            if not intersection_region.is_empty():
-                                # print(f"Shape in cell '{cell1.name}' overlaps with query region.")
+                        width2 = bbox2.width()
+                        height2 = bbox2.height()
+                        center2 = bbox2.center()
+                        query_shapes.append({
+                            'shape': shape2,
+                            'width': width2,
+                            'height': height2,
+                            'center': center2
+                        })
 
-                                if shape1.is_polygon():
-                                    print(f"Overlapping polygon points: {[p for p in shape1.each_point_hull()]}")
-                                    shapes[shape1] = [(p.x, p.y) for p in shape1.each_point_hull()]
-                                    print(shapes[shape1])
-                                    print(shape1)
-                                    # cell1 = shape1.cell_inst.trans
-                                    # trans = cell1.trans
-                                    # trans_polygon = shape.polygon.transformed(trans)
-                                    # points = [(p.x, p.y) for p in trans_polygon.each_point_hull()]
-                                elif shape1.is_box():
-                                    box = shape1.box
-                                    p1 = box.p1
-                                    p2 = box.p2
-                                    p3 = pya.Point(p1.x, p2.y)  # Upper-left corner
-                                    p4 = pya.Point(p2.x, p1.y)  # Lower-right corner
-                                    # print(f"Overlapping box points: {[(p1.x, p1.y), (p3.x, p3.y), (p2.x, p2.y), (p4.x, p4.y)]}")
-                                    shapes[shape1] = [(p1.x, p1.y), (p3.x, p3.y), (p2.x, p2.y), (p4.x, p4.y)]
-                                # Print layer information
-                                # print(f"Layer info of overlapping shape: {shape1.layer_info}")
-                            shape_region.clear()
-                    region2.clear()
-                    break
+                    # Then check each shape in the queried layout
+                    for shape1 in top_cell1.shapes(idx1):
+                        if shape1.layer_info.datatype != layer1_info.datatype:
+                            continue
+                            
+                        # Get properties of the queried shape
+                        if shape1.is_polygon():
+                            bbox1 = shape1.polygon.bbox()
+                        elif shape1.is_box():
+                            bbox1 = shape1.box.bbox()
+                        else:
+                            continue
+
+                        width1 = bbox1.width()
+                        height1 = bbox1.height()
+                        center1 = bbox1.center()
+                        points1 = tuple([(bbox1.p1.x, bbox1.p1.y), (bbox1.p1.x, bbox1.p2.y), 
+                                       (bbox1.p2.x, bbox1.p2.y), (bbox1.p2.x, bbox1.p1.y)])
+
+                        # Check against each query shape
+                        for query_shape in query_shapes:
+                            # Check dimensions
+                            if width1 == query_shape['width'] and height1 == query_shape['height']:
+                                # Store the location of the match
+                                shapes[points1] = {
+                                    'shape': shape1,
+                                    'center': (center1.x, center1.y),
+                                    'width': width1,
+                                    'height': height1
+                                }
+                                break
+        
         return shapes
 
 
 
-
-
 fp1 = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v2.gds"
-fp2 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad1_v0.gds"
+# fp2 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad1_v0.gds"
 # fp3 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad2_v0.gds"
-# fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v0.gds"
+fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v0.gds"
 search = gdsSearch(fp1, fp2)
 # search.layout_info()
 shapes = search.query_target()
-print(shapes["box (39160,110300;42860,111900)"])
-print(shapes["simple_polygon (27210,26920;27210,86920;87210,86920;87210,69920;50210,69920;50210,43920;87210,43920;87210,26920)"])
-
+print(shapes.values())
 
 # # search = gdsSearch(fp1, fp3)
 # # # print(search.klayout_dbu())
