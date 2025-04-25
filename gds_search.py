@@ -271,7 +271,7 @@ class gdsSearch():
 
     def query_target(self):
         """Query target layout for matching shapes"""
-        matches = []
+        matches = {}  # Change matches to a dictionary
         # print("\n=== Target Layout Search ===")
         
         # Cache query shapes if not already cached
@@ -304,6 +304,9 @@ class gdsSearch():
                 all_shapes_by_layer[layer_key] = shapes
                 # print(f"Found {len(shapes)} shapes on layer {layer_key}")
         
+        # Initialize a counter for matches
+        match_counter = 0
+        
         # Try each shape as a potential reference point
         for layer_key, query_shapes in self.query_shapes.items():
             if layer_key not in all_shapes_by_layer:
@@ -334,13 +337,16 @@ class gdsSearch():
                         if not any(
                             abs(m['center'].x - result['center'].x) <= tolerance and
                             abs(m['center'].y - result['center'].y) <= tolerance
-                            for m in matches
+                            for m in matches.values()
                         ):
-                            matches.append(result)
+                            match_counter += 1  # Increment the counter
+                            matches[match_counter] = {
+                                'center': result['center'],
+                                'rotation': rotation
+                            }
                             # print(f"Found complete match at {result['center']} with rotation {rotation}°")
         
-        # Sort matches by position
-        matches.sort(key=lambda m: (m['center'].y, m['center'].x))
+        # print(f"Total matches found: {len(matches)}")  # Debugging output
         return matches
 
     
@@ -355,9 +361,9 @@ search = gdsSearch(fp1, fp2)
 # search.layout_info()
 matches = search.query_target()
 print(f"Found {len(matches)} matches")
-for match in matches:
-    print(f"Match at {match['center']} with rotation {match['rotation']} degrees")
-
+# for match in matches.values():
+#     print(f"Match at {match['center']} with rotation {match['rotation']} degrees")
+print(matches)
 # # search = gdsSearch(fp1, fp3)
 # # # print(search.klayout_dbu())
 # # # search.layout_info()
