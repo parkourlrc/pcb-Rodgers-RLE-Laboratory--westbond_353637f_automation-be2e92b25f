@@ -9,6 +9,8 @@ class refCoord(gdsSearch):
     def __init__(self, chip_file_path, ref_file_path):
         self.chip_file_path = chip_file_path
         self.ref_file_path = ref_file_path
+        
+        super().__init__(self.chip_file_path, self.ref_file_path)
 
 
     def def_virt_origin(self):
@@ -16,7 +18,6 @@ class refCoord(gdsSearch):
         Returns the top rightmost shape and its top rightmost corner points describing the reference pad in dbu. 
         Works for both polygons and boxes.
         '''
-        super().__init__(self.chip_file_path, self.ref_file_path)
         shapes = super().query_target()
 
         gl_x = 0
