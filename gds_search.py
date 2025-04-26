@@ -71,7 +71,6 @@ class gdsSearch():
 
     def _cache_query_shapes(self):
         """Cache query layout shapes and track required layers"""
-        
         # Flatten the query layout first
         flattened_query = self.flatten_cell(self.query_layout)
         top_cell = flattened_query.top_cell()
@@ -138,17 +137,10 @@ class gdsSearch():
         missing_layers = self.required_layers - set(shapes_by_layer.keys())
         if missing_layers:
             print(f"Missing required layers: {missing_layers}")
-            return False
+            return None  # Return None if layers are missing
         
         # Track used shapes to avoid double-counting
         used_shapes = {layer: set() for layer in self.required_layers}
-        
-        # Store matched shapes for relative position verification
-        matched_shapes = []
-        
-        # Get reference shape dimensions and position
-        ref_layer = next(iter(self.query_shapes))  # First layer
-        ref_query_shape = self.query_shapes[ref_layer][0]  # First shape
         
         # Track pattern extent
         min_x = float('inf')
@@ -160,10 +152,9 @@ class gdsSearch():
         for layer_key in sorted(self.required_layers):
             query_shapes = self.query_shapes[layer_key]
             target_shapes = shapes_by_layer[layer_key]
-            # print(f"Checking layer {layer_key}")
             
             # Try to find all shapes in this layer
-            for i, query_shape in enumerate(query_shapes):
+            for query_shape in query_shapes:
                 # Calculate expected position and dimensions based on rotation
                 if rotation == 0:
                     expected_x = ref_point.x + query_shape['rel_x']
@@ -176,11 +167,9 @@ class gdsSearch():
                     expected_width = query_shape['height']
                     expected_height = query_shape['width']
                 else:  # We only allow 0° and 90° rotations
-                    return False
+                    return None
                 
                 expected_center = pya.Point(expected_x, expected_y)
-                # print(f"  Looking for shape {i} on layer {layer_key}:")
-                # print(f"    Expected: {expected_width}x{expected_height} at {expected_center}")
                 
                 # Look for matching shape with strict tolerance
                 found_match = False
@@ -215,29 +204,26 @@ class gdsSearch():
                         min_y = min(min_y, shape_bottom)
                         max_y = max(max_y, shape_top)
                         
-                        matched_shapes.append({
-                            'center': target_shape['center'],
-                            'width': target_shape['width'],
-                            'height': target_shape['height'],
-                            'layer': layer_key
-                        })
-                        # print(f"    Found match: {target_shape['width']}x{target_shape['height']} at {target_shape['center']}")
                         break
                 
                 if not found_match:
-                    # print(f"    No match found")
-                    return False
+                    return None
             
-            # print(f"  All shapes matched on layer {layer_key}")
-        
-        # Calculate true pattern center from extent
+        # Return a dictionary with the center and extent values
         pattern_center = pya.Point(
             (min_x + max_x) // 2,
             (min_y + max_y) // 2
         )
         
-        # Return the pattern center and rotation
-        return {'center': pattern_center, 'rotation': rotation}
+        return {
+            'center': pattern_center,
+            'extent': {
+                'min_x': min_x,
+                'max_x': max_x,
+                'min_y': min_y,
+                'max_y': max_y
+            }
+        }
 
 
     def flatten_cell(self, input_layout):
@@ -293,12 +279,14 @@ class gdsSearch():
             for shape in top_cell.shapes(layer_idx).each():
                 if shape.is_polygon() or shape.is_box():
                     bbox = shape.bbox()
-                    shapes.append({
+                    shape_data = {
                         'width': bbox.width(),
                         'height': bbox.height(),
                         'center': bbox.center(),
                         'layer': layer_key
-                    })
+                    }
+                    
+                    shapes.append(shape_data)
             
             if shapes:
                 all_shapes_by_layer[layer_key] = shapes
@@ -332,7 +320,7 @@ class gdsSearch():
                     
                     # Check if complete pattern exists at this point
                     result = self.check_pattern_at_point(all_shapes_by_layer, target_shape['center'], rotation)
-                    if result:
+                    if result:  # Check if a valid result was returned
                         # Only add if not already found at this location
                         if not any(
                             abs(m['center'].x - result['center'].x) <= tolerance and
@@ -340,9 +328,12 @@ class gdsSearch():
                             for m in matches.values()
                         ):
                             match_counter += 1  # Increment the counter
+                            
+                            # Store the match details
                             matches[match_counter] = {
                                 'center': result['center'],
-                                'rotation': rotation
+                                'rotation': rotation,
+                                'extent': result['extent']
                             }
                             # print(f"Found complete match at {result['center']} with rotation {rotation}°")
         
@@ -355,15 +346,15 @@ class gdsSearch():
 # fp3 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad2_v0.gds"
 # fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v0.gds"
 
-fp1= "C:\\Users\\kyleh\\Downloads\\8suw22y_tma2_0a_v_EDIT3.gds"
-fp2 = "C:\\Users\\kyleh\\Downloads\\c4bx85mgb.gds"
-search = gdsSearch(fp1, fp2)
+# fp1= "C:\\Users\\kyleh\\Downloads\\8suw22y_tma2_0a_v_EDIT3.gds"
+# fp2 = "C:\\Users\\kyleh\\Downloads\\c4bx85mgb.gds"
+# search = gdsSearch(fp1, fp2)
 # search.layout_info()
-matches = search.query_target()
-print(f"Found {len(matches)} matches")
+# matches = search.query_target()
+# print(f"Found {len(matches)} matches")
 # for match in matches.values():
 #     print(f"Match at {match['center']} with rotation {match['rotation']} degrees")
-print(matches)
+# print(matches)
 # # search = gdsSearch(fp1, fp3)
 # # # print(search.klayout_dbu())
 # # # search.layout_info()
