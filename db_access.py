@@ -29,7 +29,7 @@ class dBAccess:
         try:
             self.conn = pyodbc.connect(self.conn_str)
             self.cursor = self.conn.cursor()
-            print("Connected successfully!")
+            # print("Connected successfully!")
         except pyodbc.Error as e:
             print(f"Error connecting to database: {e}")
 
@@ -91,45 +91,88 @@ class dBAccess:
         elif row_val2 is not None:
             cell = self.cursor.execute(f"SELECT {column} FROM {table} WHERE {columns[1]} = {row_val2}").fetchall()
         print(cell)
-        
 
-    def write_cell(self, table, column, updated_val, row_val1=None, row_val2=None):
+
+    def update_cell(self, table, column, updated_val, row_val1=None, row_val2=None):
         columns = self.columns(table)
-        if row_val1 is not None and row_val2 is not None:
-            self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[0]} = {row_val1} AND {columns[1]} = {row_val2};")
-        elif row_val1 is not None:
-            self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[0]} = {row_val1};")
-        elif row_val2 is not None:
-            self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[1]} = {row_val2};")
-        self.conn.commit()
+        try:
+            if row_val1 is not None and row_val2 is not None:
+                self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[0]} = {row_val1} AND {columns[1]} = {row_val2};")
+            elif row_val1 is not None:
+                self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[0]} = {row_val1};")
+            elif row_val2 is not None:
+                self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[1]} = {row_val2};")
+            self.conn.commit()
+                
+        except Exception as e:
+            print(f"Error updating cell: {e}")
 
 
-    def write_row(self, table, updated_vals, row_val1=None, row_val2=None):
+    def update_row(self, table, updated_vals, row_val1=None, row_val2=None):
         columns = self.columns(table)
         placeholders = ", ".join(["?"] * len(columns))
         update_pairs = ", ".join([f"{col} = ?" for col in columns])
 
-        if row_val1 is not None and row_val2 is not None:
-            self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[0]} = ? AND {columns[1]} = ?", (*updated_vals, row_val1, row_val2))
-        elif row_val1 is not None:
-            self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[0]} = ?", (*updated_vals, row_val1))
-        elif row_val2 is not None:
-            self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[1]} = ?", (*updated_vals, row_val2))
-        else:
-            column_names = ", ".join(columns)
-            self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
-        self.conn.commit()
+        try:
+            if row_val1 is not None and row_val2 is not None:
+                self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[0]} = ? AND {columns[1]} = ?", (*updated_vals, row_val1, row_val2))
+            elif row_val1 is not None:
+                self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[0]} = ?", (*updated_vals, row_val1))
+            elif row_val2 is not None:
+                self.cursor.execute(f"UPDATE {table} SET {update_pairs} WHERE {columns[1]} = ?", (*updated_vals, row_val2))
+            else:
+                column_names = ", ".join(columns)
+                self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
+            self.conn.commit()
+        except Exception as e:
+            print(f"Error updating/inserting row: {e}")
+
+
+    def insert_row(self, table, updated_vals, row_val1=None, row_val2=None):
+        columns = self.columns(table)
+        column_names = ", ".join(columns)
+        placeholders = ", ".join(["?"] * len(columns))
+
+        try:
+            if row_val1 is not None and row_val2 is not None:
+                self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
+            elif row_val1 is not None:
+                self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
+            elif row_val2 is not None:
+                self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
+            self.conn.commit()
+        except Exception as e:
+            print(f"Error updating/inserting row: {e}")
+
+
+    def delete_row(self, table, row_val1=None, row_val2=None):
+        columns = self.columns(table)
+        
+        try:
+            if row_val1 is not None and row_val2 is not None:
+                self.cursor.execute(f"DELETE FROM {table} WHERE {columns[0]} = ? AND {columns[1]} = ?", (row_val1, row_val2))
+            elif row_val1 is not None:
+                self.cursor.execute(f"DELETE FROM {table} WHERE {columns[0]} = ?", (row_val1,))
+            elif row_val2 is not None:
+                self.cursor.execute(f"DELETE FROM {table} WHERE {columns[1]} = ?", (row_val2,))
+            else:
+                return
+            self.conn.commit()
+        except Exception as e:
+            print(f"Error deleting row: {e}")    
 
 
 ### Example ###
-dB = dBAccess("C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb")
+# dB = dBAccess("C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb")
 
 # dB.read_table("Bonds")
-
 # dB.read_row("Bonds", row_val1=42, row_val2=1)
 # dB.read_col("Bonds", "Bond_ID")
 # dB.read_cell("Bonds", "Bond_ID", row_val1=0, row_val2=1)
-# tup = (42, 2, 3, 12, None)
-# dB.write_row("Bonds", tup, row_val1=42, row_val2=2)
-dB.read_row("Bonds", row_val1=42)
-dB.close()
+# tup1 = (45, 2, 3, 12, None)
+# dB.insert_row("Bonds", tup1, row_val1=45, row_val2=2)
+# dB.read_row("Bonds", row_val1=45, row_val2=2)
+# tup2 = (42, 2, 3, 12, None)
+# dB.update_row("Bonds", tup2, row_val1=45, row_val2=2)
+# dB.read_row("Bonds", row_val1=42, row_val2=2)
+# dB.close()

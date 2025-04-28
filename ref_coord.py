@@ -19,20 +19,21 @@ class refCoord(gdsSearch):
         Works for both polygons and boxes.
         '''
         matches = super().query_target()
-        center_point = matches[1]['center']
+        boundary_points = matches[1]['extent']
+        min_x, max_x, min_y, max_y = boundary_points['min_x'], boundary_points['max_x'], boundary_points['min_y'], boundary_points['max_y']
 
-        gl_x = 0
-        gl_y = 0
-        top_shape = None
+        # gl_x = 0
+        # gl_y = 0
+        # top_shape = None
 
-        for shape in shapes:
-            for point_pair in shapes[shape]:
-                if point_pair[0] >= gl_x and point_pair[1] >= gl_y:
-                    gl_x = point_pair[0]
-                    gl_y = point_pair[1]
-                    top_shape = shape
+        # for shape in shapes:
+        #     for point_pair in shapes[shape]:
+        #         if point_pair[0] >= gl_x and point_pair[1] >= gl_y:
+        #             gl_x = point_pair[0]
+        #             gl_y = point_pair[1]
+        #             top_shape = shape
 
-        return top_shape, gl_x, gl_y
+        return min_x, min_y, max_x, max_y
 
 
     def gds_point_to_virt_point(self, virt_x_or, virt_y_or, gds_x, gds_y):
@@ -40,7 +41,6 @@ class refCoord(gdsSearch):
         Converts a point defined on the gds file's reference coordinate system (dbu) to a point on the virtual coordinate
         system (dbu).
         '''
-        # _, virt_x_or, virt_y_or = self.def_virt_origin()
         virt_x = gds_x - virt_x_or
         virt_y = gds_y - virt_y_or
         return virt_x, virt_y
@@ -71,7 +71,7 @@ class refCoord(gdsSearch):
         mach_y = int_y + mach_y_or
 
         return mach_x, mach_y
-
+    
 
     def mils_to_um(self, mils):
         """Converts mils (thousandths of an inch) to micrometers (um)."""
@@ -88,7 +88,8 @@ class refCoord(gdsSearch):
 # fp1 = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v0.gds"
 # fp2 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad1_v0.gds"
 # r = refCoord(fp1, fp2)
-# print(r.def_virt_origin())
-# x, y = r.gds_point_to_virt_point(114420, 113840)
-# print(x,y)
+# _, _, or_x, or_y = r.def_virt_origin()
+# print("origin: ", or_x, or_y)
+# x, y = r.gds_point_to_virt_point(or_x, or_y, 114420, 113840)
+# print("virt: ", x, y)
 # print(r.virt_point_to_mach_point(x,y))

@@ -8,31 +8,82 @@ from db_access import dBAccess
 
 class Chip(refCoord, dBAccess):
     # define chip based on imported gds, store origin created by reference pad
-    def __init__(self, chip_file_path, ref_file_path, bp_type_file_paths):
+    def __init__(self, db, chip_file_path, ref_file_path, bp_file_path):
+        # Load all file paths
         self.chip_file_path = chip_file_path
         self.ref_file_path = ref_file_path
-        self.bp_type_file_paths = bp_type_file_paths
+        self.bp_file_path = bp_file_path
 
-        super(self, dBAccess).__init__(self.chip_file_path, self.ref_file_path)
+        self.db = db
 
-        _, self.virt_gl_x, self.virt_gl_y = super(self, dBAccess).def_virt_origin()
+        # Initialize the reference coordinate system object   
+        self.ref_coord = refCoord(self.chip_file_path, self.ref_file_path)
 
-        self.bond_pad_center_locations = {}
-    
-    # store bond pad locations
-    def bond_pad_center_locations(self, bp_type):
+        # Initialize the bond pad search object
+        self.bond_pad_search = refCoord(self.chip_file_path, self.bp_file_path)
+
+        _, _, self.virt_or_x, self.virt_or_y = self.ref_coord.def_virt_origin()
+
+        self.x_shift, self.y_shift = 0, 0
+
+        self.bond_pad_centers = {}
+
+        self.vals = (None, None, None, None, None, None, False, False, False)
+
+
+    def bond_pad_center_locations(self):
         '''
         Returns a dictionary mapping bond pads as integers to their center locations as tuples of (x, y) coordinates
-        in the virtual, NOT original flattened GDS, coordinate system.
+        in the chip's virtual, NOT original flattened GDS, coordinate system.
         '''
-        bp_file_path = self.bp_type_file_paths[bp_type]
-        bp_shapes = super(self, dBAccess).query_target(self.chip_file_path, bp_file_path)
+        bp_matches = self.bond_pad_search.query_target()
 
-        for ind, bp_shape in enumerate(bp_shapes.keys()):
-            center_x, center_y = bp_shapes[bp_shape]["center"]
-            virt_center_x, virt_center_y = super(self, dBAccess).gds_point_to_virt_point(self.virt_gl_x, self.virt_gl_y, center_x, center_y)
-            self.bond_pad_center_locations[ind] = (virt_center_x, virt_center_y)
+        for ind in bp_matches.keys():
+            center_x, center_y = bp_matches[ind]["center"]
+            virt_center_x, virt_center_y = self.ref_coord.gds_point_to_virt_point(self.virt_or_x, self.virt_or_y, center_x, center_y)
+            self.bond_pad_centers[ind] = (virt_center_x + self.x_shift, virt_center_y + self.y_shift)
 
-    # update database with chip information: search for chip and update/delete--> if not found, create new entry
 
-    # should be based on an outside coordinate system given by sync_chips
+    def delete_chip(self, chip_id):
+        '''
+        Deletes the chip information from the database.
+        '''
+        self.vals = (None, None, None, None, None, None, False, False, False)
+        self.db.delete_row("Chips", row_val1=chip_id)
+
+
+    def create_chip(self, chip_id, vals):
+        '''
+        Creates a new chip information entry in the database.
+
+        updated_vals is a tuple of the form (chip_id (int), description (str), surface (float), xcorrect (float), ycorrect (float), errangle (float), nox (bool), noy (bool), skipalign (bool))
+        ex: (chip_id, None, surface, xcorrect, ycorrect, errangle, False, False, False)
+        '''
+        self.vals = vals
+        self.db.write_row("Chips", vals, row_val1=chip_id)
+
+
+    def update_chip(self, chip_id, updated_vals, column=None):
+        '''
+        Updates the chip information in the database.
+
+        column determines if a specific cell at the column is being updated or if the entire row is being updated
+        
+        updated_vals is a tuple of the form (chip_id (int), description (str), surface (float), xcorrect (float), ycorrect (float), errangle (float), nox (bool), noy (bool), skipalign (bool))
+        ex: (chip_id, None, surface, xcorrect, ycorrect, errangle, False, False, False)
+        '''
+        if column:
+            match column:
+                case "description":
+                    self.vals[1] = updated_vals[0]
+                case "surface":
+                    self.vals[2] = updated_vals[0]
+                case "xcorrect":
+                    self.vals[3] = updated_vals[0]
+                case "ycorrect":
+                    self.vals[4] = updated_vals[0]
+                case "errangle":
+                    self.vals[5] = updated_vals[0]
+            self.db.write_cell("Chips", column, updated_vals[0], row_val1=chip_id)
+        else:
+            self.db.write_row("Chips", updated_vals, row_val1=chip_id)
