@@ -75,7 +75,6 @@ class syncChips(refCoord, dBAccess):
 
 
 
-
 # db_fp = "C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb"
 # together_fp = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v2.gds"
 
