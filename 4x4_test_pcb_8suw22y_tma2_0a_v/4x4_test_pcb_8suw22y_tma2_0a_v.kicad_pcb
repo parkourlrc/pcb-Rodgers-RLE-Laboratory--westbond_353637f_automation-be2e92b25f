@@ -1,0 +1,550 @@
+(kicad_pcb (version 20211014) (generator pcbnew)
+
+  (general
+    (thickness 1.6)
+  )
+
+  (paper "A4")
+  (layers
+    (0 "F.Cu" signal)
+    (31 "B.Cu" signal)
+    (32 "B.Adhes" user "B.Adhesive")
+    (33 "F.Adhes" user "F.Adhesive")
+    (34 "B.Paste" user)
+    (35 "F.Paste" user)
+    (36 "B.SilkS" user "B.Silkscreen")
+    (37 "F.SilkS" user "F.Silkscreen")
+    (38 "B.Mask" user)
+    (39 "F.Mask" user)
+    (40 "Dwgs.User" user "User.Drawings")
+    (41 "Cmts.User" user "User.Comments")
+    (42 "Eco1.User" user "User.Eco1")
+    (43 "Eco2.User" user "User.Eco2")
+    (44 "Edge.Cuts" user)
+    (45 "Margin" user)
+    (46 "B.CrtYd" user "B.Courtyard")
+    (47 "F.CrtYd" user "F.Courtyard")
+    (48 "B.Fab" user)
+    (49 "F.Fab" user)
+    (50 "User.1" user)
+    (51 "User.2" user)
+    (52 "User.3" user)
+    (53 "User.4" user)
+    (54 "User.5" user)
+    (55 "User.6" user)
+    (56 "User.7" user)
+    (57 "User.8" user)
+    (58 "User.9" user)
+  )
+
+  (setup
+    (pad_to_mask_clearance 0)
+    (grid_origin 107.378508 173.858196)
+    (pcbplotparams
+      (layerselection 0x0001000_7fffffff)
+      (disableapertmacros false)
+      (usegerberextensions false)
+      (usegerberattributes true)
+      (usegerberadvancedattributes true)
+      (creategerberjobfile true)
+      (svguseinch false)
+      (svgprecision 6)
+      (excludeedgelayer true)
+      (plotframeref false)
+      (viasonmask false)
+      (mode 1)
+      (useauxorigin false)
+      (hpglpennumber 1)
+      (hpglpenspeed 20)
+      (hpglpendiameter 15.000000)
+      (dxfpolygonmode true)
+      (dxfimperialunits true)
+      (dxfusepcbnewfont true)
+      (psnegative false)
+      (psa4output false)
+      (plotreference true)
+      (plotvalue true)
+      (plotinvisibletext false)
+      (sketchpadsonfab false)
+      (subtractmaskfromsilk false)
+      (outputformat 3)
+      (mirror false)
+      (drillshape 0)
+      (scaleselection 1)
+      (outputdirectory "")
+    )
+  )
+
+  (net 0 "")
+
+  (gr_rect (start 114.019201 166.410558) (end 114.104201 166.495558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 00c685c9-8d87-479d-aff3-07ebcd6b015d))
+  (gr_rect (start 134.739472 143.250966) (end 138.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 0188a300-0bb2-48f6-8060-6b62dddcb72d))
+  (gr_line (start 133.770139 148.268883) (end 133.760117 148.268883) (layer "F.Cu") (width 0.1) (tstamp 032dbf76-23e6-4b2b-abdc-73f577ba2922))
+  (gr_line (start 133.722952 148.22162) (end 133.722952 148.211598) (layer "F.Cu") (width 0.1) (tstamp 0341c184-9e4a-481f-b786-ae925c13e05b))
+  (gr_poly
+    (pts
+      (xy 113.722952 148.235229)
+      (xy 113.722952 148.245251)
+      (xy 113.760117 148.245251)
+      (xy 113.760117 148.235229)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 06589d5d-7d9d-4fcd-8b91-79d78ebb0443))
+  (gr_rect (start 134.019201 146.860558) (end 134.104201 146.945558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 08693d49-30ca-478a-aa59-5c1e88d26fff))
+  (gr_rect (start 114.019201 147.160558) (end 114.104201 147.245558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 0c92627b-8767-46af-953a-d2f36c44d428))
+  (gr_poly
+    (pts
+      (xy 113.722952 168.235229)
+      (xy 113.722952 168.245251)
+      (xy 113.760117 168.245251)
+      (xy 113.760117 168.235229)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 0d12cfbc-6fc6-4f8f-affa-7758404a88d2))
+  (gr_rect (start 134.019201 147.160558) (end 134.104201 147.245558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 0fa3bd51-4d00-4dc3-b228-1610b0ada80b))
+  (gr_poly
+    (pts
+      (xy 133.760117 148.268883)
+      (xy 133.770139 148.268883)
+      (xy 133.770139 148.211598)
+      (xy 133.760117 148.211598)
+      (xy 133.760117 148.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 0fb64fa7-864a-4f8c-bfa6-765191af96f5))
+  (gr_line (start 113.722952 168.22162) (end 113.722952 168.211598) (layer "F.Cu") (width 0.1) (tstamp 0fbb34b7-49f5-499e-af25-2460a44bda88))
+  (gr_line (start 113.770139 148.268883) (end 113.760117 148.268883) (layer "F.Cu") (width 0.1) (tstamp 0ff2ed8f-a3ef-485d-8286-5ba9401628c5))
+  (gr_line (start 113.722952 168.268883) (end 113.722952 168.258861) (layer "F.Cu") (width 0.1) (tstamp 12aa6e0c-3ab0-4a7d-a4eb-ecc3d3f86726))
+  (gr_poly
+    (pts
+      (xy 113.722952 168.268883)
+      (xy 113.760117 168.268883)
+      (xy 113.760117 168.258861)
+      (xy 113.722952 168.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 164d4cc4-3f9c-4f07-8832-15e1dfe0fd24))
+  (gr_rect (start 136.092369 147.847076) (end 136.177369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 17286634-88e3-4661-8210-9668c015b984))
+  (gr_rect (start 115.192369 147.847076) (end 115.277369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 17628409-e0b2-4ad0-876d-436af6604a3e))
+  (gr_rect (start 134.019201 166.410558) (end 134.104201 166.495558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 1ad744c1-99d6-4c46-906f-129184033c5c))
+  (gr_rect (start 136.242369 167.847076) (end 136.327369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 1d1b77a8-13be-4c65-801f-54d2f023ee58))
+  (gr_poly
+    (pts
+      (xy 133.722951 148.211598)
+      (xy 133.712929 148.211598)
+      (xy 133.712929 148.268883)
+      (xy 133.722951 148.268883)
+      (xy 133.722952 148.268883)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 219175a5-7358-408d-9382-57aaaee526cb))
+  (gr_rect (start 135.342369 147.847076) (end 135.427369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 224779a5-4516-451a-8eef-ad0b9a749809))
+  (gr_rect (start 114.019201 167.010558) (end 114.104201 167.095558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 22b218dc-03eb-41fb-9844-810b89259e37))
+  (gr_poly
+    (pts
+      (xy 113.722951 168.211598)
+      (xy 113.712929 168.211598)
+      (xy 113.712929 168.268883)
+      (xy 113.722951 168.268883)
+      (xy 113.722952 168.268883)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 232f9ba7-95a0-4c29-8401-ddd6bd5c57c0))
+  (gr_line (start 133.770139 148.211598) (end 133.770139 148.268883) (layer "F.Cu") (width 0.1) (tstamp 23bc6fb5-ff3b-407e-a76a-bd7f128e3553))
+  (gr_rect (start 114.739472 143.250966) (end 118.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 257ed179-375e-44bf-9a67-d4faa42b7370))
+  (gr_rect (start 115.942369 167.847076) (end 116.027369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 2602445a-3c68-4014-9d1d-eb156e1c5545))
+  (gr_circle (center 116.701832 165.293426) (end 117.226797 165.293426) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 2632ffb6-5e90-4a3c-9d5f-ffe02b466eb2))
+  (gr_rect (start 114.739472 163.250966) (end 118.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 27bf6a03-a3d4-4231-a870-33df5a3d2a44))
+  (gr_rect (start 134.739472 143.250966) (end 138.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 27c36d62-0c39-4b89-92ea-94cbef1ae83f))
+  (gr_circle (center 136.701832 145.293426) (end 137.226797 145.293426) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 2831179f-5fab-499c-92b7-dd025a5f3ef9))
+  (gr_rect (start 134.019201 167.160558) (end 134.104201 167.245558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 2c023232-55d6-4377-b8c4-b8a2553e1118))
+  (gr_line (start 113.760117 148.211598) (end 113.770139 148.211598) (layer "F.Cu") (width 0.1) (tstamp 2c458b48-3b48-4481-9687-b4548a14e0b0))
+  (gr_line (start 113.770139 168.268883) (end 113.760117 168.268883) (layer "F.Cu") (width 0.1) (tstamp 2c6c93c7-f895-4088-8a2d-48279554e25f))
+  (gr_line (start 133.722952 148.235229) (end 133.760117 148.235229) (layer "F.Cu") (width 0.1) (tstamp 2ef70a87-4727-425f-97d8-5676d83353be))
+  (gr_rect (start 116.092369 147.847076) (end 116.177369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 2f717a28-aa32-42b5-90a7-f8bbb06def3d))
+  (gr_rect (start 114.019201 166.560558) (end 114.104201 166.645558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 3064c876-a441-4482-b02c-58dd74e856ac))
+  (gr_line (start 113.722952 148.235229) (end 113.760117 148.235229) (layer "F.Cu") (width 0.1) (tstamp 353349cc-84e3-4aab-94a8-fcf00fd566ba))
+  (gr_line (start 133.722951 148.268883) (end 133.712929 148.268883) (layer "F.Cu") (width 0.1) (tstamp 377526b8-d0c9-41ad-a8c3-be6416ef620d))
+  (gr_rect (start 116.392369 167.847076) (end 116.477369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 388ba2f8-3861-4da8-9a26-ac25e8b7cae5))
+  (gr_rect (start 135.192369 167.847076) (end 135.277369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 38f2bbef-8d44-4ae8-b42c-06babdce82a5))
+  (gr_line (start 133.760117 148.258861) (end 133.760117 148.268883) (layer "F.Cu") (width 0.1) (tstamp 3b565188-fc08-4d99-8ac9-374fc92ce9d4))
+  (gr_rect (start 134.739472 163.250966) (end 138.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 3dbece28-567c-4d42-b2b9-b5eddb20962b))
+  (gr_rect (start 114.019201 166.110558) (end 114.104201 166.195558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 3eddda64-6134-4df0-83f0-3fc1e23e9527))
+  (gr_rect (start 114.739472 143.250966) (end 118.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 3fa99f56-a1e1-4af0-b441-1fc0be508281))
+  (gr_rect (start 134.019201 146.260558) (end 134.104201 146.345558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 4132d190-fe0e-41f9-b89e-a929b948550b))
+  (gr_poly
+    (pts
+      (xy 113.760117 168.268883)
+      (xy 113.770139 168.268883)
+      (xy 113.770139 168.211598)
+      (xy 113.760117 168.211598)
+      (xy 113.760117 168.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 456d2e10-3873-41f2-afa4-49c15e2c452b))
+  (gr_rect (start 135.942369 147.847076) (end 136.027369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 46a9c2a9-4599-4db9-a263-5e11c38391c1))
+  (gr_rect (start 115.192369 167.847076) (end 115.277369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 470d2509-51a2-426d-a541-10bdf63d6205))
+  (gr_line (start 113.722952 168.235229) (end 113.760117 168.235229) (layer "F.Cu") (width 0.1) (tstamp 4743db5f-6c7d-4d7d-9446-80449198c849))
+  (gr_rect (start 134.019201 146.710558) (end 134.104201 146.795558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 483e9041-64dc-4790-8452-f362b0b76988))
+  (gr_rect (start 136.842369 167.847076) (end 136.927369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 4867a20d-0456-49b3-a672-d5f2093134bc))
+  (gr_line (start 113.760117 148.268883) (end 113.760117 148.211598) (layer "F.Cu") (width 0.1) (tstamp 4b6394ea-7261-484a-a6af-ff761203b209))
+  (gr_line (start 113.760117 168.258861) (end 113.760117 168.268883) (layer "F.Cu") (width 0.1) (tstamp 4c4d3993-4a16-43ea-b66b-4240583681c3))
+  (gr_line (start 113.722952 148.258861) (end 113.760117 148.258861) (layer "F.Cu") (width 0.1) (tstamp 4cd74622-f0c6-48cd-97ee-c658caac6062))
+  (gr_rect (start 134.019201 166.260558) (end 134.104201 166.345558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 4d07d2c6-7e04-4a0d-81b9-929c3f8d38e6))
+  (gr_poly
+    (pts
+      (xy 133.722952 168.235229)
+      (xy 133.722952 168.245251)
+      (xy 133.760117 168.245251)
+      (xy 133.760117 168.235229)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 4d252bd0-6b49-4ca4-ad64-72b9439bef8c))
+  (gr_rect (start 116.542369 167.847076) (end 116.627369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 4db73981-dbb3-4ecd-b9b8-bc1886b23ce4))
+  (gr_line (start 133.722952 148.258861) (end 133.760117 148.258861) (layer "F.Cu") (width 0.1) (tstamp 4e4c73db-7fa5-456e-9a61-387f5c0ebe05))
+  (gr_rect (start 134.739472 143.250966) (end 138.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 5130eec9-2532-4586-a400-e91bebdc22a8))
+  (gr_rect (start 114.019201 165.810558) (end 114.104201 165.895558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 525bbc9a-7eef-4bef-a7b0-3f293cf5cb89))
+  (gr_line (start 133.760117 148.211598) (end 133.770139 148.211598) (layer "F.Cu") (width 0.1) (tstamp 528bc98a-dff9-48b4-a57a-c7938be37c71))
+  (gr_line (start 133.722952 148.268883) (end 133.722952 148.258861) (layer "F.Cu") (width 0.1) (tstamp 534a4418-fedb-4e5b-81a8-61eaa7b6872c))
+  (gr_line (start 113.760117 148.245251) (end 113.722952 148.245251) (layer "F.Cu") (width 0.1) (tstamp 54782bde-6483-4ec4-ae19-79586afc43d6))
+  (gr_rect (start 135.042369 167.847076) (end 135.127369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 5629a38e-4a0b-499d-b64d-b195da3a5660))
+  (gr_rect (start 137.142369 147.847076) (end 137.227369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 56dc8f53-ac3d-4f04-8cd7-1523587d3887))
+  (gr_rect (start 114.019201 165.960558) (end 114.104201 166.045558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 57d5c802-f318-4dc9-9e0f-a8de4afc1794))
+  (gr_rect (start 136.692369 147.847076) (end 136.777369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 580ed5f4-ff51-4451-babf-75cf07e51886))
+  (gr_rect (start 116.992369 147.847076) (end 117.077369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 581294d6-2e60-4355-8f8c-6b6c2d6eb671))
+  (gr_line (start 113.760117 148.258861) (end 113.760117 148.268883) (layer "F.Cu") (width 0.1) (tstamp 588754a2-7344-4874-8786-ffc75e54033d))
+  (gr_rect (start 114.019201 145.960558) (end 114.104201 146.045558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 5dfb695b-56e5-43fb-883e-632e1ea32b07))
+  (gr_line (start 113.760117 168.235229) (end 113.760117 168.245251) (layer "F.Cu") (width 0.1) (tstamp 5e06e29a-b204-460b-adf0-0d84f8f970e2))
+  (gr_line (start 113.760117 168.268883) (end 113.760117 168.211598) (layer "F.Cu") (width 0.1) (tstamp 5eb267f6-fb0c-4cc3-b2c8-1d0c5ca9cb4f))
+  (gr_rect (start 117.142369 147.847076) (end 117.227369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 5f9c75db-471d-4c6f-9b96-52208f8159d8))
+  (gr_rect (start 114.019201 145.810558) (end 114.104201 145.895558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 6061b378-50cc-4944-973a-d57814380579))
+  (gr_rect (start 115.792369 167.847076) (end 115.877369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 6185ee0c-6ca3-444a-b642-2c02db379104))
+  (gr_rect (start 116.542369 147.847076) (end 116.627369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 62e5b5cc-e1bc-4678-b67a-0aa366391482))
+  (gr_rect (start 136.992369 147.847076) (end 137.077369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 6313d041-198a-45a3-92f0-a185dcd05175))
+  (gr_circle (center 136.701832 165.293426) (end 137.226797 165.293426) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 631d9b5e-baa6-42c5-a24e-cfcaf1c28398))
+  (gr_rect (start 114.019201 145.510558) (end 114.104201 145.595558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 643c1976-3d67-41a6-b797-56d55b874148))
+  (gr_line (start 113.722952 148.268883) (end 113.722952 148.258861) (layer "F.Cu") (width 0.1) (tstamp 67242e8c-6094-4f96-82ab-8f8d1d667968))
+  (gr_rect (start 134.019201 165.960558) (end 134.104201 166.045558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 687d2141-e2c3-46d7-9bca-dd465e6289c7))
+  (gr_poly
+    (pts
+      (xy 133.722952 168.268883)
+      (xy 133.760117 168.268883)
+      (xy 133.760117 168.258861)
+      (xy 133.722952 168.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 6a208c5c-1bbc-49c7-b36c-d3aa19667b22))
+  (gr_rect (start 136.992369 167.847076) (end 137.077369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 6b03e56e-b44c-4f71-b3fb-84feacaae6cd))
+  (gr_rect (start 114.019201 166.260558) (end 114.104201 166.345558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 6b5b26f5-eb73-4e54-acaf-e1e00c74decf))
+  (gr_rect (start 116.392369 147.847076) (end 116.477369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 6b93adfc-a3b7-4f1c-b863-90099e7f5e17))
+  (gr_rect (start 134.739472 143.250966) (end 138.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 6f2467c5-7797-45b6-8284-c4304672f3e0))
+  (gr_line (start 133.760117 148.268883) (end 133.760117 148.211598) (layer "F.Cu") (width 0.1) (tstamp 6fdcbe05-e16f-427a-b66d-704f04c4f561))
+  (gr_rect (start 114.019201 166.710558) (end 114.104201 166.795558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 717574f9-d1b3-4984-ac53-301604a2b1e4))
+  (gr_rect (start 114.019201 146.260558) (end 114.104201 146.345558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 723666fd-0183-4eee-9305-c0827d92a165))
+  (gr_line (start 113.770139 148.211598) (end 113.770139 148.268883) (layer "F.Cu") (width 0.1) (tstamp 73c76345-484c-4e6e-a4ac-0c8b537cf55b))
+  (gr_line (start 133.760117 148.211598) (end 133.760117 148.22162) (layer "F.Cu") (width 0.1) (tstamp 74013668-2624-4793-b72d-b8d1f2cd517b))
+  (gr_poly
+    (pts
+      (xy 133.760117 168.211598)
+      (xy 133.722952 168.211598)
+      (xy 133.722952 168.22162)
+      (xy 133.760117 168.22162)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 7704e8a7-0448-4ff9-9f30-7e4a8f6886c2))
+  (gr_rect (start 134.739472 143.250966) (end 138.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 7785679f-0632-443d-a9c2-25d8385b3377))
+  (gr_rect (start 135.492369 147.847076) (end 135.577369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 77ad1824-6245-41ba-83ce-62c4d2994e7f))
+  (gr_rect (start 115.492369 147.847076) (end 115.577369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 77b88c1d-2fae-45f9-943b-ba0c9fa23563))
+  (gr_rect (start 114.739472 143.250966) (end 118.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 78597f59-5907-4f2e-89c9-77856e893415))
+  (gr_poly
+    (pts
+      (xy 113.760117 168.211598)
+      (xy 113.722952 168.211598)
+      (xy 113.722952 168.22162)
+      (xy 113.760117 168.22162)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 798e8fca-77f3-443a-90ed-ea751eafbb8c))
+  (gr_poly
+    (pts
+      (xy 133.760117 168.268883)
+      (xy 133.770139 168.268883)
+      (xy 133.770139 168.211598)
+      (xy 133.760117 168.211598)
+      (xy 133.760117 168.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 79d3d91d-88f2-4cb0-b397-ddbf43bb288c))
+  (gr_rect (start 134.019201 166.110558) (end 134.104201 166.195558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 7b601c03-9d7f-44d6-9ca8-efd1f732fc38))
+  (gr_rect (start 134.019201 165.810558) (end 134.104201 165.895558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 7b966499-6223-4a6c-b844-2c34bfe5ddcf))
+  (gr_rect (start 135.792369 167.847076) (end 135.877369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 7c88e393-61ce-45d3-af5a-f29a5840e29e))
+  (gr_rect (start 134.739472 143.250966) (end 138.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 7f0014dc-fbd5-4f0b-942e-0aa6aa53b764))
+  (gr_rect (start 137.142369 167.847076) (end 137.227369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 7f85344c-1a66-40df-94c7-304dd0bdc44a))
+  (gr_rect (start 136.542369 147.847076) (end 136.627369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 7ffded7e-a29c-4dc0-bda2-6c89580c3ce8))
+  (gr_rect (start 116.692369 167.847076) (end 116.777369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 8199e340-2b10-4cb9-bcff-ab7abcbc777e))
+  (gr_rect (start 134.019201 145.960558) (end 134.104201 146.045558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 83206c28-d48b-4541-823e-df9938da8ede))
+  (gr_line (start 113.760117 168.245251) (end 113.722952 168.245251) (layer "F.Cu") (width 0.1) (tstamp 84022243-ca19-4bbc-b4fd-0db16357de87))
+  (gr_poly
+    (pts
+      (xy 113.722951 148.211598)
+      (xy 113.712929 148.211598)
+      (xy 113.712929 148.268883)
+      (xy 113.722951 148.268883)
+      (xy 113.722952 148.268883)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 859debb0-e065-4028-989a-bb69e2bc5d6e))
+  (gr_rect (start 114.739472 163.250966) (end 118.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 866cebbd-3bb4-4d33-b8ad-2261a1f83fe5))
+  (gr_rect (start 115.042369 147.847076) (end 115.127369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 88d8667e-5b18-4eec-80ec-8bc1dc4c9ba5))
+  (gr_line (start 113.760117 168.22162) (end 113.722952 168.22162) (layer "F.Cu") (width 0.1) (tstamp 8a3109e2-3d3f-4ef4-a9eb-fb6b54d05b1c))
+  (gr_line (start 113.722951 168.211598) (end 113.722951 168.268883) (layer "F.Cu") (width 0.1) (tstamp 8a4081f9-d66c-431f-b989-fefa359e06b3))
+  (gr_rect (start 116.992369 167.847076) (end 117.077369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 8a5b43c7-3fc3-477d-9375-a8049ab21dc5))
+  (gr_rect (start 134.019201 166.560558) (end 134.104201 166.645558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 8b196121-965b-4f7c-84d0-f55e43440416))
+  (gr_rect (start 134.019201 166.710558) (end 134.104201 166.795558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 8b78ee87-d081-47ff-ad2c-a8396bd43786))
+  (gr_rect (start 134.019201 147.010558) (end 134.104201 147.095558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 8eb5f5aa-bfba-4bd8-b985-b6925ff23aa5))
+  (gr_rect (start 134.739472 163.250966) (end 138.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 8ec733a9-80cd-473e-a1a4-2ee7b3bd5690))
+  (gr_line (start 113.722951 148.268883) (end 113.712929 148.268883) (layer "F.Cu") (width 0.1) (tstamp 8f803275-3ef8-4e3b-8724-73bac2cf3f83))
+  (gr_line (start 133.722951 148.211598) (end 133.722951 148.268883) (layer "F.Cu") (width 0.1) (tstamp 8fc8e410-a435-4de7-b2bc-b73af43c216e))
+  (gr_line (start 113.722952 148.211598) (end 113.760117 148.211598) (layer "F.Cu") (width 0.1) (tstamp 8feb8c77-3407-413c-8ade-a67f9f6b20aa))
+  (gr_poly
+    (pts
+      (xy 113.760117 148.268883)
+      (xy 113.770139 148.268883)
+      (xy 113.770139 148.211598)
+      (xy 113.760117 148.211598)
+      (xy 113.760117 148.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp 91ebf972-9cc1-42f3-942d-0118eb800a8f))
+  (gr_rect (start 114.019201 166.860558) (end 114.104201 166.945558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 921869cf-4586-42c2-bd2b-a71c5b4ceb7e))
+  (gr_rect (start 134.019201 167.010558) (end 134.104201 167.095558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 932c22cc-f0d5-43dd-aa94-a1e6c22e25a6))
+  (gr_rect (start 115.342369 167.847076) (end 115.427369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 938d99e4-de25-4529-98cb-851dcd5a0bf1))
+  (gr_rect (start 135.642369 147.847076) (end 135.727369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 97e309da-40d2-46ee-8228-518b9d189697))
+  (gr_rect (start 136.692369 167.847076) (end 136.777369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 9888fa94-5eb1-40e2-8a81-e0d0582f6569))
+  (gr_rect (start 116.092369 167.847076) (end 116.177369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 9b378855-3968-424f-befc-1c6c1466e1ec))
+  (gr_rect (start 114.739472 143.250966) (end 118.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp 9cf42f9e-f832-425a-8099-b683736f58df))
+  (gr_rect (start 114.019201 167.160558) (end 114.104201 167.245558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 9d048034-60fc-4d49-ac04-9adfc5aeafec))
+  (gr_rect (start 115.342369 147.847076) (end 115.427369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp 9dcf5df3-2fe7-4283-ab2c-4c959d0471e6))
+  (gr_line (start 113.722952 168.211598) (end 113.760117 168.211598) (layer "F.Cu") (width 0.1) (tstamp 9e29a4ec-903a-45bd-b27f-c7c14e3cb77d))
+  (gr_rect (start 135.042369 147.847076) (end 135.127369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp a02fb1c3-034b-4144-8e25-a30e199ea458))
+  (gr_rect (start 115.792369 147.847076) (end 115.877369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp a28eb44d-c075-4946-add1-14f07028066e))
+  (gr_rect (start 136.092369 167.847076) (end 136.177369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp a2d6bd1e-7e6f-4d97-8daf-4386f8b7636e))
+  (gr_rect (start 135.642369 167.847076) (end 135.727369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp a30dc04a-4687-4f4b-aff4-84d7a26dd1e2))
+  (gr_rect (start 115.642369 167.847076) (end 115.727369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp a3c75a67-8a53-4ef0-9bf7-28e8fd409d41))
+  (gr_rect (start 134.739472 163.250966) (end 138.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp a5f4cca5-2595-4de1-9ab6-d785fc248df8))
+  (gr_rect (start 114.739472 163.250966) (end 118.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp a82f4d21-8e14-4b79-b988-2625189bb984))
+  (gr_rect (start 114.019201 165.510558) (end 114.104201 165.595558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp a95e1cbe-94cf-4216-9abd-33eaa962c123))
+  (gr_line (start 113.760117 148.211598) (end 113.760117 148.22162) (layer "F.Cu") (width 0.1) (tstamp aa995b51-2be1-4612-bf68-dd94455132dc))
+  (gr_line (start 113.722952 168.258861) (end 113.760117 168.258861) (layer "F.Cu") (width 0.1) (tstamp aafa3b3f-051b-4d7c-8db6-ead8f1334ca8))
+  (gr_rect (start 134.739472 163.250966) (end 138.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp abda181b-4f0d-4e27-9783-f777dd2dfada))
+  (gr_rect (start 117.142369 167.847076) (end 117.227369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp acc68a08-4ac9-402d-a87c-5faf6217b44d))
+  (gr_rect (start 116.242369 167.847076) (end 116.327369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp ad05a38d-b3c1-4dd5-ae0a-0a86d65acb27))
+  (gr_line (start 133.722952 148.211598) (end 133.760117 148.211598) (layer "F.Cu") (width 0.1) (tstamp adc48032-a6a2-4748-9069-042384745090))
+  (gr_poly
+    (pts
+      (xy 133.722952 148.235229)
+      (xy 133.722952 148.245251)
+      (xy 133.760117 148.245251)
+      (xy 133.760117 148.235229)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp ae4989db-c0c2-440a-bcb8-fa1034a171c1))
+  (gr_rect (start 114.739472 143.250966) (end 118.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp b09977fb-1f57-4ceb-a58c-ad39faa1c978))
+  (gr_poly
+    (pts
+      (xy 113.760117 148.211598)
+      (xy 113.722952 148.211598)
+      (xy 113.722952 148.22162)
+      (xy 113.760117 148.22162)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp b23a660b-b82c-4516-b575-2159ef4c0827))
+  (gr_rect (start 136.542369 167.847076) (end 136.627369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b2b6f1df-640b-413d-a335-f3a6b5e7e372))
+  (gr_rect (start 115.642369 147.847076) (end 115.727369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b56255f3-ed1e-4bf6-ad1d-12c122e95c3a))
+  (gr_rect (start 114.019201 146.710558) (end 114.104201 146.795558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b58219be-6f5d-4021-bf27-5f693214ce95))
+  (gr_rect (start 114.739472 163.250966) (end 118.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp b5fa0351-640e-4049-b1e3-20464396c015))
+  (gr_line (start 113.760117 168.268883) (end 113.722952 168.268883) (layer "F.Cu") (width 0.1) (tstamp b65e5c92-d46f-4600-bed6-78e3a38bd50c))
+  (gr_line (start 113.722952 148.245251) (end 113.722952 148.235229) (layer "F.Cu") (width 0.1) (tstamp b65fa8ea-1083-4cb1-8746-3689925acbe1))
+  (gr_rect (start 136.242369 147.847076) (end 136.327369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b6668d01-c7a1-4943-a94b-259074402d9b))
+  (gr_rect (start 135.792369 147.847076) (end 135.877369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b76196c4-c72e-4ae2-bfed-f01d3d01e4b4))
+  (gr_line (start 133.760117 148.235229) (end 133.760117 148.245251) (layer "F.Cu") (width 0.1) (tstamp b7dc7096-806b-4e72-abe4-22c8519e91d0))
+  (gr_rect (start 115.042369 167.847076) (end 115.127369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b85c44bc-a0aa-46e5-9300-739013b50752))
+  (gr_rect (start 114.019201 146.860558) (end 114.104201 146.945558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp b985c7f9-8998-4585-a4d5-2c53d6e7f249))
+  (gr_line (start 113.712929 148.211598) (end 113.722951 148.211598) (layer "F.Cu") (width 0.1) (tstamp ba57038a-9d84-43c7-98b6-9ae57874e27b))
+  (gr_line (start 113.722952 168.245251) (end 113.722952 168.235229) (layer "F.Cu") (width 0.1) (tstamp ba9e7e5e-d61e-4d31-9878-7dfc0a33d978))
+  (gr_rect (start 134.019201 146.560558) (end 134.104201 146.645558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp bca9d105-4c53-4aa0-a6ac-80cb268c0bad))
+  (gr_line (start 113.760117 168.211598) (end 113.760117 168.22162) (layer "F.Cu") (width 0.1) (tstamp bd2c0a9b-a848-4d0b-bb70-a836b1935ecc))
+  (gr_rect (start 134.019201 145.510558) (end 134.104201 145.595558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp bd9c48cb-1530-4e38-a9f3-15e0b4e010e4))
+  (gr_line (start 113.722952 148.22162) (end 113.722952 148.211598) (layer "F.Cu") (width 0.1) (tstamp bdc3b2e4-121b-4ee3-9d06-7038507857dd))
+  (gr_line (start 133.760117 148.268883) (end 133.722952 148.268883) (layer "F.Cu") (width 0.1) (tstamp c1da7042-ec54-4500-8644-28fa4c787e14))
+  (gr_poly
+    (pts
+      (xy 133.722952 148.268883)
+      (xy 133.760117 148.268883)
+      (xy 133.760117 148.258861)
+      (xy 133.722952 148.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp c2b48308-e7ff-49c6-ae2a-cdf88ad93a71))
+  (gr_rect (start 136.392369 147.847076) (end 136.477369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp c3799707-7b3a-4f70-b03b-ef818ab447ba))
+  (gr_line (start 113.770139 168.211598) (end 113.770139 168.268883) (layer "F.Cu") (width 0.1) (tstamp c385f63e-4b54-4310-b2a5-3be00bcf1a7d))
+  (gr_line (start 113.712929 148.268883) (end 113.712929 148.211598) (layer "F.Cu") (width 0.1) (tstamp c410194a-f186-49fa-925b-bc97bc2036f6))
+  (gr_line (start 133.760117 148.22162) (end 133.722952 148.22162) (layer "F.Cu") (width 0.1) (tstamp c41ede94-e61d-4e50-809a-fa2fb7a9323f))
+  (gr_circle (center 116.701832 145.293426) (end 117.226797 145.293426) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp c55bc68a-2051-444d-a25b-31a6e2d995df))
+  (gr_rect (start 116.242369 147.847076) (end 116.327369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp c594b7ca-bc1d-4f5c-9f7c-04b2cdfc28bb))
+  (gr_rect (start 134.019201 166.860558) (end 134.104201 166.945558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp c731fbfc-d3dd-44d2-ac5c-2e760a60d6a3))
+  (gr_line (start 133.722952 148.245251) (end 133.722952 148.235229) (layer "F.Cu") (width 0.1) (tstamp caf6f963-399e-4e6f-bc5d-29b9fe5fcfd7))
+  (gr_line (start 113.712929 168.211598) (end 113.722951 168.211598) (layer "F.Cu") (width 0.1) (tstamp cba7f0bb-9284-4fb6-8033-174f4fa92d24))
+  (gr_rect (start 134.019201 146.110558) (end 134.104201 146.195558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp ccfe1aa4-67b6-46b4-83ad-d238146fe2f7))
+  (gr_rect (start 134.019201 165.510558) (end 134.104201 165.595558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp cde56d8d-f843-4c96-b5e7-51fd673681a6))
+  (gr_rect (start 114.019201 165.660558) (end 114.104201 165.745558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp ce6113ad-9d63-4961-b55b-def7ce453f1e))
+  (gr_rect (start 114.019201 147.010558) (end 114.104201 147.095558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp cecd7c3a-fdbb-47ff-bb1e-fbd2a946741c))
+  (gr_rect (start 134.739472 163.250966) (end 138.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp cfd603ec-3f69-43c7-b2c5-3d99ecc82e49))
+  (gr_rect (start 116.842369 167.847076) (end 116.927369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp d05fac9c-b1c6-400e-b8d4-3f2287f7db9b))
+  (gr_rect (start 115.492369 167.847076) (end 115.577369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp d1fe7c2f-a182-4c70-ad7a-0ed26df05fb1))
+  (gr_rect (start 134.019201 165.660558) (end 134.104201 165.745558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp d44164b0-1af8-4cba-bde1-ad37346074a8))
+  (gr_line (start 113.722951 148.211598) (end 113.722951 148.268883) (layer "F.Cu") (width 0.1) (tstamp d49234b7-110f-4233-b846-37e1c6adf6e8))
+  (gr_rect (start 114.019201 146.410558) (end 114.104201 146.495558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp d5c60605-3081-475e-a384-fa1047ab5b52))
+  (gr_line (start 133.760117 148.245251) (end 133.722952 148.245251) (layer "F.Cu") (width 0.1) (tstamp d614ad87-77aa-4157-9231-02ef160932f5))
+  (gr_rect (start 134.019201 145.810558) (end 134.104201 145.895558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp dd13c988-d3c0-4f10-902e-214ccef03a8a))
+  (gr_line (start 113.722951 168.268883) (end 113.712929 168.268883) (layer "F.Cu") (width 0.1) (tstamp de259daa-2d14-4c48-a095-4426e3209619))
+  (gr_rect (start 114.019201 146.560558) (end 114.104201 146.645558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp de6df1dc-83ab-4492-8f5a-9229dbee6d07))
+  (gr_rect (start 114.019201 145.660558) (end 114.104201 145.745558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp df9c9be1-b179-42da-a199-79d2392b16ce))
+  (gr_rect (start 115.942369 147.847076) (end 116.027369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp e0f5f8a3-8dc5-468f-b545-ca0c75616e44))
+  (gr_rect (start 135.192369 147.847076) (end 135.277369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp e2c50fa0-fb53-452f-9eaa-2093bb656b68))
+  (gr_line (start 113.760117 148.22162) (end 113.722952 148.22162) (layer "F.Cu") (width 0.1) (tstamp e2e59abf-99ca-43bb-9d68-a0f2b1f9a5b4))
+  (gr_rect (start 136.392369 167.847076) (end 136.477369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp e3aa10b9-1cf5-47d4-84b1-7d3abda898ce))
+  (gr_rect (start 135.492369 167.847076) (end 135.577369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp e67f5eb3-735e-4ef3-a6de-ef515776bf9f))
+  (gr_rect (start 114.739472 163.250966) (end 118.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp e7c5f576-0da9-49f5-886b-49991c5b8d0b))
+  (gr_rect (start 136.842369 147.847076) (end 136.927369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp e8fc66fd-3555-4698-8600-5f098eaa3617))
+  (gr_line (start 113.712929 168.268883) (end 113.712929 168.211598) (layer "F.Cu") (width 0.1) (tstamp e971fbae-5010-45f5-9136-45a173e9f39d))
+  (gr_line (start 113.760117 148.235229) (end 113.760117 148.245251) (layer "F.Cu") (width 0.1) (tstamp ea27928a-b5c7-47dc-b68e-ccec082c7880))
+  (gr_rect (start 116.692369 147.847076) (end 116.777369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp eaf5eca7-d6eb-4661-999d-c17caab1db64))
+  (gr_poly
+    (pts
+      (xy 133.760117 148.211598)
+      (xy 133.722952 148.211598)
+      (xy 133.722952 148.22162)
+      (xy 133.760117 148.22162)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp ebbbda2c-1f09-4181-b5bf-aa039de0227a))
+  (gr_rect (start 114.019201 146.110558) (end 114.104201 146.195558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp ed4bd43f-7717-4bb7-9fbd-16766965e3a3))
+  (gr_rect (start 134.019201 145.660558) (end 134.104201 145.745558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp ef2d0ecd-a1f1-4314-bdc3-35d2d2b6cf67))
+  (gr_rect (start 134.739472 163.250966) (end 138.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp efbe73d7-cf10-4eda-8418-6eb763b70166))
+  (gr_line (start 113.760117 148.268883) (end 113.722952 148.268883) (layer "F.Cu") (width 0.1) (tstamp f03978b6-7bd6-43d1-a7e0-e67a0d3e607e))
+  (gr_line (start 133.712929 148.268883) (end 133.712929 148.211598) (layer "F.Cu") (width 0.1) (tstamp f1be7f4a-ab2f-4570-8634-e85e54de857a))
+  (gr_line (start 113.760117 168.211598) (end 113.770139 168.211598) (layer "F.Cu") (width 0.1) (tstamp f20a9a11-4fc6-4c95-9ec2-04ff944fac3e))
+  (gr_rect (start 134.019201 146.410558) (end 134.104201 146.495558) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp f30d893e-0cfa-4135-9704-f31873c6eb19))
+  (gr_rect (start 116.842369 147.847076) (end 116.927369 147.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp f52a488c-044b-449c-b2b8-5c262f0bc2c1))
+  (gr_rect (start 114.739472 163.250966) (end 118.664192 167.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp f710ed09-e726-4baf-8c27-592371623891))
+  (gr_rect (start 135.342369 167.847076) (end 135.427369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp f9bbecc5-7b4f-43dc-9945-9d15e6f39830))
+  (gr_line (start 133.712929 148.211598) (end 133.722951 148.211598) (layer "F.Cu") (width 0.1) (tstamp fa97b2e8-f591-404b-b12a-ac89fe65063a))
+  (gr_rect (start 114.739472 143.250966) (end 118.664192 147.335886) (layer "F.Cu") (width 0.0001) (fill none) (tstamp fad99056-2c56-4969-b01b-fa9bafde1ae8))
+  (gr_poly
+    (pts
+      (xy 133.722951 168.211598)
+      (xy 133.712929 168.211598)
+      (xy 133.712929 168.268883)
+      (xy 133.722951 168.268883)
+      (xy 133.722952 168.268883)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp fc21f835-91c6-451d-a31b-9e0ccbeef351))
+  (gr_poly
+    (pts
+      (xy 113.722952 148.268883)
+      (xy 113.760117 148.268883)
+      (xy 113.760117 148.258861)
+      (xy 113.722952 148.258861)
+    ) (layer "F.Cu") (width 0) (fill solid) (tstamp fe1a960d-dc80-4e5e-a625-5bd7b22a796f))
+  (gr_rect (start 135.942369 167.847076) (end 136.027369 167.932076) (layer "F.Cu") (width 0.0001) (fill solid) (tstamp fed5fd6b-9547-4c5b-9acd-2d3452fe98fd))
+  (gr_poly
+    (pts
+      (xy 113.760117 148.211598)
+      (xy 113.722952 148.211598)
+      (xy 113.722952 148.22162)
+      (xy 113.760117 148.22162)
+    ) (layer "B.Cu") (width 0.1) (fill none) (tstamp 267bd615-bc82-4fcc-a646-1a6b432c8fe7))
+  (gr_poly
+    (pts
+      (xy 113.760117 168.211598)
+      (xy 113.722952 168.211598)
+      (xy 113.722952 168.22162)
+      (xy 113.760117 168.22162)
+    ) (layer "B.Cu") (width 0.1) (fill none) (tstamp 3d910a9e-6ccd-4738-8b1c-1a3095cdefcc))
+  (gr_line (start 136.722336 143.293925) (end 136.722336 143.293925) (layer "B.Cu") (width 0.0001) (tstamp 67f3ab53-8bb2-4d5b-a691-07241c7f32f8))
+  (gr_line (start 116.722336 143.293925) (end 116.722336 143.293925) (layer "B.Cu") (width 0.0001) (tstamp 8089ddd3-6929-4edd-aa2f-f73492c013be))
+  (gr_line (start 136.722336 163.293925) (end 136.722336 163.293925) (layer "B.Cu") (width 0.0001) (tstamp 9cf9f7de-d479-42bc-aec3-39e6a4687bbb))
+  (gr_line (start 116.722336 163.293925) (end 116.722336 163.293925) (layer "B.Cu") (width 0.0001) (tstamp 9f204ac4-ed0b-4e60-9be4-a2cacaa37fed))
+  (gr_poly
+    (pts
+      (xy 133.760117 148.211598)
+      (xy 133.722952 148.211598)
+      (xy 133.722952 148.22162)
+      (xy 133.760117 148.22162)
+    ) (layer "B.Cu") (width 0.1) (fill none) (tstamp c74b7807-d419-44bf-8ce4-d9fab75bed55))
+  (gr_rect (start 107.378508 136.789228) (end 143.967671 173.858196) (layer "Edge.Cuts") (width 0.001) (fill none) (tstamp 04420416-5bdb-4a36-aaa7-a1ca8a925998))
+
+  (group "" (id 1b3bd6ee-bfe4-4e88-9106-5ac2a2d007f2)
+    (members
+      0d12cfbc-6fc6-4f8f-affa-7758404a88d2
+      0fbb34b7-49f5-499e-af25-2460a44bda88
+      12aa6e0c-3ab0-4a7d-a4eb-ecc3d3f86726
+      164d4cc4-3f9c-4f07-8832-15e1dfe0fd24
+      232f9ba7-95a0-4c29-8401-ddd6bd5c57c0
+      2c6c93c7-f895-4088-8a2d-48279554e25f
+      3d910a9e-6ccd-4738-8b1c-1a3095cdefcc
+      456d2e10-3873-41f2-afa4-49c15e2c452b
+      4743db5f-6c7d-4d7d-9446-80449198c849
+      4c4d3993-4a16-43ea-b66b-4240583681c3
+      5e06e29a-b204-460b-adf0-0d84f8f970e2
+      5eb267f6-fb0c-4cc3-b2c8-1d0c5ca9cb4f
+      798e8fca-77f3-443a-90ed-ea751eafbb8c
+      84022243-ca19-4bbc-b4fd-0db16357de87
+      8a3109e2-3d3f-4ef4-a9eb-fb6b54d05b1c
+      8a4081f9-d66c-431f-b989-fefa359e06b3
+      9e29a4ec-903a-45bd-b27f-c7c14e3cb77d
+      aafa3b3f-051b-4d7c-8db6-ead8f1334ca8
+      b65e5c92-d46f-4600-bed6-78e3a38bd50c
+      ba9e7e5e-d61e-4d31-9878-7dfc0a33d978
+      bd2c0a9b-a848-4d0b-bb70-a836b1935ecc
+      c385f63e-4b54-4310-b2a5-3be00bcf1a7d
+      cba7f0bb-9284-4fb6-8033-174f4fa92d24
+      de259daa-2d14-4c48-a095-4426e3209619
+      e971fbae-5010-45f5-9136-45a173e9f39d
+      f20a9a11-4fc6-4c95-9ec2-04ff944fac3e
+    )
+  )
+  (group "" (id 2c536dae-c6bd-45a4-9a41-104bca9b36fa)
+    (members
+      4d252bd0-6b49-4ca4-ad64-72b9439bef8c
+      6a208c5c-1bbc-49c7-b36c-d3aa19667b22
+      7704e8a7-0448-4ff9-9f30-7e4a8f6886c2
+      79d3d91d-88f2-4cb0-b397-ddbf43bb288c
+      fc21f835-91c6-451d-a31b-9e0ccbeef351
+    )
+  )
+  (group "" (id e6fb5447-87b8-4caa-bd83-264ed01c1609)
+    (members
+      06589d5d-7d9d-4fcd-8b91-79d78ebb0443
+      0ff2ed8f-a3ef-485d-8286-5ba9401628c5
+      267bd615-bc82-4fcc-a646-1a6b432c8fe7
+      2c458b48-3b48-4481-9687-b4548a14e0b0
+      353349cc-84e3-4aab-94a8-fcf00fd566ba
+      4b6394ea-7261-484a-a6af-ff761203b209
+      4cd74622-f0c6-48cd-97ee-c658caac6062
+      54782bde-6483-4ec4-ae19-79586afc43d6
+      588754a2-7344-4874-8786-ffc75e54033d
+      67242e8c-6094-4f96-82ab-8f8d1d667968
+      73c76345-484c-4e6e-a4ac-0c8b537cf55b
+      859debb0-e065-4028-989a-bb69e2bc5d6e
+      8f803275-3ef8-4e3b-8724-73bac2cf3f83
+      8feb8c77-3407-413c-8ade-a67f9f6b20aa
+      91ebf972-9cc1-42f3-942d-0118eb800a8f
+      aa995b51-2be1-4612-bf68-dd94455132dc
+      b23a660b-b82c-4516-b575-2159ef4c0827
+      b65fa8ea-1083-4cb1-8746-3689925acbe1
+      ba57038a-9d84-43c7-98b6-9ae57874e27b
+      bdc3b2e4-121b-4ee3-9d06-7038507857dd
+      c410194a-f186-49fa-925b-bc97bc2036f6
+      d49234b7-110f-4233-b846-37e1c6adf6e8
+      e2e59abf-99ca-43bb-9d68-a0f2b1f9a5b4
+      ea27928a-b5c7-47dc-b68e-ccec082c7880
+      f03978b6-7bd6-43d1-a7e0-e67a0d3e607e
+      fe1a960d-dc80-4e5e-a625-5bd7b22a796f
+    )
+  )
+  (group "" (id f1d9a9e1-ad28-4151-a737-2c3fa2389a40)
+    (members
+      032dbf76-23e6-4b2b-abdc-73f577ba2922
+      0341c184-9e4a-481f-b786-ae925c13e05b
+      0fb64fa7-864a-4f8c-bfa6-765191af96f5
+      219175a5-7358-408d-9382-57aaaee526cb
+      23bc6fb5-ff3b-407e-a76a-bd7f128e3553
+      2ef70a87-4727-425f-97d8-5676d83353be
+      377526b8-d0c9-41ad-a8c3-be6416ef620d
+      3b565188-fc08-4d99-8ac9-374fc92ce9d4
+      4e4c73db-7fa5-456e-9a61-387f5c0ebe05
+      528bc98a-dff9-48b4-a57a-c7938be37c71
+      534a4418-fedb-4e5b-81a8-61eaa7b6872c
+      6fdcbe05-e16f-427a-b66d-704f04c4f561
+      74013668-2624-4793-b72d-b8d1f2cd517b
+      8fc8e410-a435-4de7-b2bc-b73af43c216e
+      adc48032-a6a2-4748-9069-042384745090
+      ae4989db-c0c2-440a-bcb8-fa1034a171c1
+      b7dc7096-806b-4e72-abe4-22c8519e91d0
+      c1da7042-ec54-4500-8644-28fa4c787e14
+      c2b48308-e7ff-49c6-ae2a-cdf88ad93a71
+      c41ede94-e61d-4e50-809a-fa2fb7a9323f
+      c74b7807-d419-44bf-8ce4-d9fab75bed55
+      caf6f963-399e-4e6f-bc5d-29b9fe5fcfd7
+      d614ad87-77aa-4157-9231-02ef160932f5
+      ebbbda2c-1f09-4181-b5bf-aa039de0227a
+      f1be7f4a-ab2f-4570-8634-e85e54de857a
+      fa97b2e8-f591-404b-b12a-ac89fe65063a
+    )
+  )
+)

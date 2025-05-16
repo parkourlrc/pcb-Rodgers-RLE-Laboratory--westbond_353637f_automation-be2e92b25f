@@ -1,18 +1,36 @@
+import pandas as pd
+from ast import literal_eval
+
 from db_access import dBAccess
 from ref_coord import refCoord
 from chip_obj import Chip
 
 
 class syncChips(refCoord, dBAccess):
-    def __init__(self, db_file_path, top_level_file_path, chips_dict):
+    def __init__(self, db_file_path, top_level_file_path=None, chips_dict=None, input_csv_file_path=None):
         self.db = dBAccess(db_file_path)
 
-        self.chip_fp_dict = chips_dict
-        self.top_level_file_path = top_level_file_path
         self.chip_objs = {}
 
-        for chip in self.chip_fp_dict.keys():
-            self.chip_objs[chip] = Chip(self.db, self.chip_fp_dict[chip]["gds"], self.chip_fp_dict[chip]["ref"], self.chip_fp_dict[chip]["bp"])
+        if top_level_file_path and chips_dict:
+            self.chip_fp_dict = chips_dict
+            self.top_level_file_path = top_level_file_path
+
+            for chip in self.chip_fp_dict.keys():
+                self.chip_objs[chip] = Chip(self.db, chip_file_path=self.chip_fp_dict[chip]["gds"], ref_file_path=self.chip_fp_dict[chip]["ref"], bp_file_path=self.chip_fp_dict[chip]["bp"])
+
+            self.shifts = self.find_shift()
+            self.rots = self.find_rot()
+        elif input_csv_file_path:
+            csv_input_vals = self.parse_csv(input_csv_file_path)
+
+            for chip in self.csv_input_vals.keys():
+                self.chip_objs[chip] = Chip(self.db, input_vals=csv_input_vals)
+
+                self.shifts[chip] = csv_input_vals[chip]["shifts"]
+                self.rots[chip] = csv_input_vals[chip]["rotation"]
+        else:
+            raise Exception("No inputs detected.")
 
         self.chip0 = self.chip_objs[0]
         self.virt_gl_or_x, self.virt_gl_or_y = self.chip0.virt_or_x, self.chip0.virt_or_y
@@ -21,6 +39,23 @@ class syncChips(refCoord, dBAccess):
         self.define_wiretypes()
 
         self.overlay_chips()
+
+
+    def parse_csv(self, csv_fp):
+        df = pd.read_csv(csv_fp)
+
+        input_vals = {}
+
+        for _, row in df.iterrows():
+            chip = row["Chip"]
+            shifts = literal_eval(row["Shift"])
+            rot = row["Rotation"]
+            origin = literal_eval(row["Origin"])
+            initial_vals = literal_eval(row["Initial Values"])
+            bps = {i+1:literal_eval(val) for i, val in enumerate(row[5:])}
+            input_vals[chip] = {'bond_pad_centers':bps, 'shifts':shifts, 'rotation':rot, 'origin':origin, 'initial_vals':initial_vals}
+
+        return input_vals
 
 
     def find_shift(self):
@@ -32,7 +67,7 @@ class syncChips(refCoord, dBAccess):
         '''
         shifts = {}
 
-        for chip in self.chip_fp_dict.keys():
+        for chip in self.chip_objs.keys():
             if chip != 0:
                 chip_fp = self.chip_fp_dict[chip]["gds"]
                 ref_coord_obj = refCoord(self.top_level_file_path, chip_fp)
@@ -44,19 +79,33 @@ class syncChips(refCoord, dBAccess):
                 shifts[chip] = (x_shift, y_shift)
 
         return shifts
+    
+
+    def find_rot(self):
+        '''
+        TO-DO
+        '''
+        rots = {}
+
+        for chip in self.chip_fp_dict.keys():
+            if chip != 0:
+                rots[chip] = 0
+
+        return rots
 
 
     def overlay_chips(self):
         '''
         Calculates the initial shifts of the chips, updates their virtual origins, and then computes their bond pad locations on the whole top level.
         '''
-        shifts = self.find_shift()
         chips = self.chip_objs.keys()
 
         for chip in chips:
             if chip != 0:
-                x_shift, y_shift = shifts[chip]
+                x_shift, y_shift = self.shifts[chip]
+                rot = self.rots[chip]
                 self.chip_objs[chip].x_shift, self.chip_objs[chip].y_shift = x_shift, y_shift
+                self.chip_objs[chip].theta_rot = rot
             self.chip_objs[chip].bond_pad_center_locations()
 
 

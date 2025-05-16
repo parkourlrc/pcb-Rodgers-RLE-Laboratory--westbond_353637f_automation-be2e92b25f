@@ -11,3 +11,13 @@ from wires_obj import Wires
 def top():
     def __init__(self, db_file_path):
         pass
+
+"""
+TO-DO: 
+- TEST CODE WITH NUMBERS (MAKE SURE BP LOCATIONS ARE CORRECT WITH SHIFTS, MAKE SURE CHIP OBJECTS ARE CORRECT)
+- WRITE SCRIPT TO UPDATE DB + CHECK IF CORRECT
+- MAKE PCB
+- MEASURE SHIFT + ROTATION OF REF PAD
+- TEST IN LAB
+
+"""

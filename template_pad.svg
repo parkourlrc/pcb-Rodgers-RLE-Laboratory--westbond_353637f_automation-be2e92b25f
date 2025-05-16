@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="629.385" height="630.135" viewBox="-28.6425 -601.4925000000001 629.385 630.135">
+<defs>
+<style type="text/css">
+.l38d0 {stroke: rgb(220, 255, 128); fill: rgb(220, 255, 128); fill-opacity: 0.5;}
+</style>
+</defs>
+<rect x="-28.6425" y="-601.4925000000001" width="629.385" height="630.135" fill="#222" stroke="none"/>
+<g id="kh_intel22_ref_pad3_v0" transform="scale(1 -1)">
+<polygon class="l38d0" points="100.22999999999999,0.0 471.875,0.0 471.875,100.22 100.22999999999999,100.22"/>
+<polygon class="l38d0" points="100.22999999999999,472.63 471.875,472.63 471.875,572.85 100.22999999999999,572.85"/>
+<polygon class="l38d0" points="100.22999999999999,236.315 471.875,236.315 471.875,336.535 100.22999999999999,336.535"/>
+<polygon class="l38d0" points="471.88,0.0 572.1,0.0 572.1,572.85 471.88,572.85"/>
+<polygon class="l38d0" points="0.0,0.0 100.22,0.0 100.22,572.85 0.0,572.85"/>
+</g>
+</svg>

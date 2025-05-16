@@ -28,8 +28,9 @@ class gdsSearch():
 
     def klayout_dbu(self):
         '''
-        Klayout Database Unit (dbu) represents the conversion factor between the units the GDSII is described with in Klayout (um) to their database representation.
+        Klayout Database Unit (dbu) represents the conversion factor between the units the GDSII is described with (um) to their Klayout database representation.
         described_units = dbu * database_units
+        ex: 85um = 0.0005 * 170000
         '''
         return self.queried_layout.dbu
 
@@ -328,13 +329,14 @@ class gdsSearch():
 # fp3 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad2_v0.gds"
 # fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v0.gds"
 
-# fp1= "C:\\Users\\kyleh\\Downloads\\8suw22y_tma2_0a_v_EDIT3.gds"
-# fp2 = "C:\\Users\\kyleh\\Downloads\\c4bx85mgb.gds"
-# search = gdsSearch(fp1, fp2)
-# matches = search.query_target()
-# print(f"Found {len(matches)} matches")
-# for match in matches.values():
-#     print(f"Match at {match['center']} with rotation {match['rotation']} degrees")
+fp1= "C:\\Users\\kyleh\\Downloads\\8suw22y_tma2_0a_v_EDIT3.gds"
+fp2 = "C:\\Users\\kyleh\\Downloads\\c4bx85mgb.gds"
+search = gdsSearch(fp1, fp2)
+matches = search.query_target()
+print(f"Found {len(matches)} matches")
+for match in matches.values():
+    # print(f"Match at {match['center']} with rotation {match['rotation']} degrees")
+    print(match['center'][1])
 # print(matches[1])
 # print(matches[1]["extent"])
 # print(matches[1]["center"], type(matches[1]["center"]))

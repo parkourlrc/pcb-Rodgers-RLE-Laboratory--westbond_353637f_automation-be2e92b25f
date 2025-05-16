@@ -3,12 +3,17 @@ As part of the effort to automate the "Westbond MODEL 353637F Automatic Gantry L
 in the 5th-floor packaging lab in MIT.nano, this chip object file serves to create a datatype object for each chip with the
 appropriate information stored.
 """
+from math import cos, sin, arcsin
+
 from ref_coord import refCoord
 from db_access import dBAccess
 
 class Chip(refCoord, dBAccess):
     # define chip based on imported gds, store origin created by reference pad
-    def __init__(self, db, chip_file_path, ref_file_path, bp_file_path):
+    def __init__(self, db, chip_file_path=None, ref_file_path=None, bp_file_path=None, input_vals=None):
+        '''
+        input_vals = {"bond_pad_centers":{...}, "shifts":(x,y), "rotation":theta (rad), "origin":(x,y), "initial_vals":(...)}
+        '''
         # Load all file paths
         self.chip_file_path = chip_file_path
         self.ref_file_path = ref_file_path
@@ -16,19 +21,37 @@ class Chip(refCoord, dBAccess):
 
         self.db = db
 
-        # Initialize the reference coordinate system object   
-        self.ref_coord = refCoord(self.chip_file_path, self.ref_file_path)
+        if not input_vals:
+            self.virt_or_x, self.virt_or_y = input_vals["origin"][0], input_vals["origin"][1]
 
-        # Initialize the bond pad search object
-        self.bond_pad_search = refCoord(self.chip_file_path, self.bp_file_path)
+            self.bond_pad_centers = input_vals["bond_pad_centers"]
 
-        _, _, self.virt_or_x, self.virt_or_y = self.ref_coord.def_virt_origin()
+            self.x_shift, self.y_shift = input_vals["shifts"][0], input_vals["shifts"][1]
+            self.theta_rot = input_vals["rotation"]
 
-        self.x_shift, self.y_shift = 0, 0
+            self.vals = input_vals["initial_vals"]
+        else:
+            # Initialize the reference coordinate system object   
+            self.ref_coord = refCoord(self.chip_file_path, self.ref_file_path)
+            _, _, self.virt_or_x, self.virt_or_y = self.ref_coord.def_virt_origin()
 
-        self.bond_pad_centers = {}
+            # Initialize the bond pad search object
+            self.bond_pad_search = refCoord(self.chip_file_path, self.bp_file_path)
 
-        self.vals = (None, None, None, None, None, None, False, False, False)
+            self.bond_pad_centers = {}
+
+            self.x_shift, self.y_shift = 0, 0
+            self.theta_rot = 0
+
+            self.vals = (None, None, None, None, None, None, False, False, False)
+
+
+    def rotated_pos(self, x, y, theta_rot):
+        r = (x**2 + y**2)**(1/2)
+        theta = arcsin(y/r)
+        x_n = r * cos(theta_rot + theta)
+        y_n = r * sin(theta_rot + theta)
+        return x_n, y_n
 
 
     def bond_pad_center_locations(self):
@@ -36,12 +59,14 @@ class Chip(refCoord, dBAccess):
         Returns a dictionary mapping bond pads as integers to their center locations as tuples of (x, y) coordinates
         in the chip's virtual, NOT original flattened GDS, coordinate system.
         '''
-        bp_matches = self.bond_pad_search.query_target()
+        if not self.bond_pad_centers:
+            bp_matches = self.bond_pad_search.query_target()
 
-        for ind in bp_matches.keys():
-            center_x, center_y = bp_matches[ind]["center"]
-            virt_center_x, virt_center_y = self.ref_coord.gds_point_to_virt_point(self.virt_or_x, self.virt_or_y, center_x, center_y)
-            self.bond_pad_centers[ind] = (virt_center_x + self.x_shift, virt_center_y + self.y_shift)
+            for ind in bp_matches.keys():
+                center_x, center_y = bp_matches[ind]["center"]
+                virt_center_x, virt_center_y = self.ref_coord.gds_point_to_virt_point(self.virt_or_x, self.virt_or_y, center_x, center_y)
+                rot_x, rot_y = self.rotated_pos(virt_center_x, virt_center_y, self.theta_rot)
+                self.bond_pad_centers[ind] = (rot_x + self.x_shift, rot_y + self.y_shift)
 
 
     def delete_chip(self, chip_id):
