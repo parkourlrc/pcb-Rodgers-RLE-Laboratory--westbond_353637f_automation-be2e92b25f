@@ -124,7 +124,7 @@ class syncChips(refCoord, dBAccess):
 
 
 
-# db_fp = "C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb"
+db_fp = "C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb"
 # together_fp = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v2.gds"
 
 # base_fp = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v1.gds"
@@ -140,3 +140,10 @@ class syncChips(refCoord, dBAccess):
 # print(sync.chip_objs[0].bond_pad_centers)
 # print(sync.chip_objs[1].bond_pad_centers)
 # sync.db.close()
+
+
+csv_fp = "C:\\Users\\kyleh\\Downloads\\bp_input.csv"
+sync = syncChips(db_fp, input_csv_file_path=csv_fp)
+
+
+sync.db.close()
