@@ -31,5 +31,4 @@ for chip in sync.chip_objs:
     print("Chip: ", chip)
     print("Properties: ", sync.chip_objs[chip].bond_pad_centers)
 
-
 sync.db.close()
