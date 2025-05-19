@@ -3,7 +3,7 @@ As part of the effort to automate the "Westbond MODEL 353637F Automatic Gantry L
 in the 5th-floor packaging lab in MIT.nano, this chip object file serves to create a datatype object for each chip with the
 appropriate information stored.
 """
-from math import cos, sin, arcsin
+from math import cos, sin, asin
 
 from ref_coord import refCoord
 from db_access import dBAccess
@@ -21,7 +21,7 @@ class Chip(refCoord, dBAccess):
 
         self.db = db
 
-        if not input_vals:
+        if input_vals:
             self.virt_or_x, self.virt_or_y = input_vals["origin"][0], input_vals["origin"][1]
 
             self.bond_pad_centers = input_vals["bond_pad_centers"]
@@ -48,7 +48,7 @@ class Chip(refCoord, dBAccess):
 
     def rotated_pos(self, x, y, theta_rot):
         r = (x**2 + y**2)**(1/2)
-        theta = arcsin(y/r)
+        theta = asin(y/r)
         x_n = r * cos(theta_rot + theta)
         y_n = r * sin(theta_rot + theta)
         return x_n, y_n
@@ -67,7 +67,13 @@ class Chip(refCoord, dBAccess):
                 virt_center_x, virt_center_y = self.ref_coord.gds_point_to_virt_point(self.virt_or_x, self.virt_or_y, center_x, center_y)
                 rot_x, rot_y = self.rotated_pos(virt_center_x, virt_center_y, self.theta_rot)
                 self.bond_pad_centers[ind] = (rot_x + self.x_shift, rot_y + self.y_shift)
-
+        else:
+            for ind in self.bond_pad_centers.keys():
+                center_x, center_y = self.bond_pad_centers[ind]
+                virt_center_x, virt_center_y = center_x - self.virt_or_x, center_y - self.virt_or_y
+                rot_x, rot_y = self.rotated_pos(virt_center_x, virt_center_y, self.theta_rot)
+                self.bond_pad_centers[ind] = (rot_x + self.x_shift, rot_y + self.y_shift)
+                
 
     def delete_chip(self, chip_id):
         '''

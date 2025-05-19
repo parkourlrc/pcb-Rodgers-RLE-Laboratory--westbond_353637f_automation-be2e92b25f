@@ -11,6 +11,8 @@ class syncChips(refCoord, dBAccess):
         self.db = dBAccess(db_file_path)
 
         self.chip_objs = {}
+        self.shifts = {}
+        self.rots = {}
 
         if top_level_file_path and chips_dict:
             self.chip_fp_dict = chips_dict
@@ -22,13 +24,13 @@ class syncChips(refCoord, dBAccess):
             self.shifts = self.find_shift()
             self.rots = self.find_rot()
         elif input_csv_file_path:
-            csv_input_vals = self.parse_csv(input_csv_file_path)
+            self.csv_input_vals = self.parse_csv(input_csv_file_path)
 
             for chip in self.csv_input_vals.keys():
-                self.chip_objs[chip] = Chip(self.db, input_vals=csv_input_vals)
+                self.chip_objs[chip] = Chip(self.db, input_vals=self.csv_input_vals[chip])
 
-                self.shifts[chip] = csv_input_vals[chip]["shifts"]
-                self.rots[chip] = csv_input_vals[chip]["rotation"]
+                self.shifts[chip] = self.csv_input_vals[chip]["shifts"]
+                self.rots[chip] = self.csv_input_vals[chip]["rotation"]
         else:
             raise Exception("No inputs detected.")
 
@@ -52,7 +54,14 @@ class syncChips(refCoord, dBAccess):
             rot = row["Rotation"]
             origin = literal_eval(row["Origin"])
             initial_vals = literal_eval(row["Initial Values"])
-            bps = {i+1:literal_eval(val) for i, val in enumerate(row[5:])}
+
+            bps = {}
+            for i, val in enumerate(row[5:]):
+                try:
+                    bps[i+1] = literal_eval(val)
+                except:
+                    break
+            # bps = {i+1:literal_eval(val) for i, val in enumerate(row[5:])}
             input_vals[chip] = {'bond_pad_centers':bps, 'shifts':shifts, 'rotation':rot, 'origin':origin, 'initial_vals':initial_vals}
 
         return input_vals
@@ -124,7 +133,7 @@ class syncChips(refCoord, dBAccess):
 
 
 
-db_fp = "C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb"
+# db_fp = "C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb"
 # together_fp = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v2.gds"
 
 # base_fp = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v1.gds"
@@ -142,8 +151,7 @@ db_fp = "C:\\Users\\kyleh\\Downloads\\JPELLE_TEST.mdb"
 # sync.db.close()
 
 
-csv_fp = "C:\\Users\\kyleh\\Downloads\\bp_input.csv"
-sync = syncChips(db_fp, input_csv_file_path=csv_fp)
+# csv_fp = "C:\\Users\\kyleh\\Downloads\\bp_input.csv"
+# sync = syncChips(db_fp, input_csv_file_path=csv_fp)
 
-
-sync.db.close()
+# sync.db.close()
