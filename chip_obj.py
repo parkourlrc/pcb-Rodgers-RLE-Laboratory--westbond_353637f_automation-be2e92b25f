@@ -22,6 +22,12 @@ class Chip(refCoord, dBAccess):
         self.db = db
 
         if input_vals:
+            self.csv_check = True
+        else:
+            self.csv_check = False
+
+
+        if self.csv_check:
             self.virt_or_x, self.virt_or_y = input_vals["origin"][0], input_vals["origin"][1]
 
             self.bond_pad_centers = input_vals["bond_pad_centers"]
@@ -47,10 +53,12 @@ class Chip(refCoord, dBAccess):
 
 
     def rotated_pos(self, x, y, theta_rot):
-        r = (x**2 + y**2)**(1/2)
-        theta = asin(y/r)
-        x_n = r * cos(theta_rot + theta)
-        y_n = r * sin(theta_rot + theta)
+        x_n, y_n = (0,0)
+        if (x,y) != (0,0):
+            r = (x**2 + y**2)**(1/2)
+            theta = asin(y/r)
+            x_n = r * cos(theta_rot + theta)
+            y_n = r * sin(theta_rot + theta)
         return x_n, y_n
 
 
@@ -59,7 +67,7 @@ class Chip(refCoord, dBAccess):
         Returns a dictionary mapping bond pads as integers to their center locations as tuples of (x, y) coordinates
         in the chip's virtual, NOT original flattened GDS, coordinate system.
         '''
-        if not self.bond_pad_centers:
+        if not self.csv_check:
             bp_matches = self.bond_pad_search.query_target()
 
             for ind in bp_matches.keys():
@@ -91,7 +99,7 @@ class Chip(refCoord, dBAccess):
         ex: (chip_id, None, surface, xcorrect, ycorrect, errangle, False, False, False)
         '''
         self.vals = vals
-        self.db.write_row("Chips", vals, row_val1=chip_id)
+        self.db.insert_row("Chips", vals, row_val1=chip_id)
 
 
     def update_chip(self, chip_id, updated_vals, column=None):
@@ -115,6 +123,6 @@ class Chip(refCoord, dBAccess):
                     self.vals[4] = updated_vals[0]
                 case "errangle":
                     self.vals[5] = updated_vals[0]
-            self.db.write_cell("Chips", column, updated_vals[0], row_val1=chip_id)
+            self.db.update_cell("Chips", column, updated_vals[0], row_val1=chip_id)
         else:
-            self.db.write_row("Chips", updated_vals, row_val1=chip_id)
+            self.db.update_row("Chips", updated_vals, row_val1=chip_id)

@@ -46,7 +46,7 @@ class refCoord(gdsSearch):
         return virt_x, virt_y
 
 
-    def virt_point_to_mach_point(self, virt_x, virt_y):
+    def virt_point_to_mach_point(self, virt_x, virt_y, mach_or_x, mach_or_y):
         '''
         Converts a virtual x, y pair (in the coordinate system defined by the virtual origin defined by the reference 
         pad in the queried gds file) to a machine x, y pair (in the machine coordinate system).
@@ -66,9 +66,8 @@ class refCoord(gdsSearch):
         int_y = self.um_to_mils(int_y)
 
         # apply virt to mach origin shift
-        mach_x_or, mach_y_or = (0,0) # defined as pair at top rightmost corner of reference pad, in mils
-        mach_x = int_x + mach_x_or
-        mach_y = int_y + mach_y_or
+        mach_x = int_x + mach_or_x
+        mach_y = int_y + mach_or_y
 
         return mach_x, mach_y
     

@@ -34,11 +34,8 @@ class syncChips(refCoord, dBAccess):
         else:
             raise Exception("No inputs detected.")
 
-        self.chip0 = self.chip_objs[0]
-        self.virt_gl_or_x, self.virt_gl_or_y = self.chip0.virt_or_x, self.chip0.virt_or_y
-
-        self.wiretypes = {}
-        self.define_wiretypes()
+        self.chip1 = self.chip_objs[1]
+        self.virt_gl_or_x, self.virt_gl_or_y = self.chip1.virt_or_x, self.chip1.virt_or_y
 
         self.overlay_chips()
 
@@ -77,7 +74,7 @@ class syncChips(refCoord, dBAccess):
         shifts = {}
 
         for chip in self.chip_objs.keys():
-            if chip != 0:
+            if chip != 0 and chip != 1:
                 chip_fp = self.chip_fp_dict[chip]["gds"]
                 ref_coord_obj = refCoord(self.top_level_file_path, chip_fp)
 
@@ -97,7 +94,7 @@ class syncChips(refCoord, dBAccess):
         rots = {}
 
         for chip in self.chip_fp_dict.keys():
-            if chip != 0:
+            if chip != 0 and chip != 1:
                 rots[chip] = 0
 
         return rots
@@ -110,7 +107,7 @@ class syncChips(refCoord, dBAccess):
         chips = self.chip_objs.keys()
 
         for chip in chips:
-            if chip != 0:
+            if chip != 0 and chip != 1:
                 x_shift, y_shift = self.shifts[chip]
                 rot = self.rots[chip]
                 self.chip_objs[chip].x_shift, self.chip_objs[chip].y_shift = x_shift, y_shift
@@ -118,18 +115,18 @@ class syncChips(refCoord, dBAccess):
             self.chip_objs[chip].bond_pad_center_locations()
 
 
-    def define_wiretypes(self):
-        '''
-        Defines all of the possible wire types, mapping from chip to chip.
-        Ex: wiretype 0 represents a possible wire from chip 0 to chip 1
-        '''
-        chips = list(self.chip_objs.keys())
-        pairs = []
+    # def define_wiretypes(self):
+    #     '''
+    #     Defines all of the possible wire types, mapping from chip to chip.
+    #     Ex: wiretype 0 represents a possible wire from chip 0 to chip 1
+    #     '''
+    #     chips = list(self.chip_objs.keys())
+    #     pairs = []
 
-        for ind, chip in enumerate(chips):
-            pairs = pairs + [(chip, c) for c in chips[ind+1:]]
+    #     for ind, chip in enumerate(chips):
+    #         pairs = pairs + [(chip, c) for c in chips[ind+1:]]
 
-        self.wiretypes = {i: pair for i, pair in enumerate(pairs)}
+    #     self.wiretypes = {i: pair for i, pair in enumerate(pairs)}
 
 
 

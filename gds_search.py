@@ -32,7 +32,10 @@ class gdsSearch():
         described_units = dbu * database_units
         ex: 85um = 0.0005 * 170000
         '''
-        return self.queried_layout.dbu
+        try:
+            return self.queried_layout.dbu
+        except:
+            return 0.0005
 
 
     def _debug_layout_info(self):
@@ -324,25 +327,15 @@ class gdsSearch():
         return matches
 
     
-# fp1 = "C:\\Users\\kyleh\\Downloads\\kh_practice_export_v2.gds"
-# fp2 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad1_v0.gds"
-# fp3 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad2_v0.gds"
-# fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v0.gds"
-
-# fp1= "C:\\Users\\kyleh\\Downloads\\kh_test_pcb.gds"
-# # fp2 = "C:\\Users\\kyleh\\Downloads\\kh_intel22_ref_pad3_v0_2.gds"
+# Chip Search
+# fp1= "C:\\Users\\kyleh\\Downloads\\8suw22y_tma2_0a_v_EDIT3.gds"
 # fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v2.gds"
+
+# PCB Search
+# fp1= "C:\\Users\\kyleh\\Downloads\\kh_test_pcb_v1.gds"
+# fp2 = "C:\\Users\\kyleh\\Downloads\\kh_bond_pad_v3.gds"
 
 # search = gdsSearch(fp1, fp2)
 # matches = search.query_target()
-# print(f"Found {len(matches)} matches")
 # for match in matches.values():
-#     # print(f"Match at {match['center']} with rotation {match['rotation']} degrees")
 #     print(match['center'])
-# print(matches[1])
-# print(matches[1]["extent"])
-# print(matches[1]["center"], type(matches[1]["center"]))
-# search = gdsSearch(fp1, fp3)
-# # print(search.klayout_dbu())
-# # search.layout_info()
-# print(search.query_target())

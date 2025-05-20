@@ -1,6 +1,6 @@
 """
 As part of the effort to automate the "Westbond MODEL 353637F Automatic Gantry Large Area, Triple - Convertible, Wire Bonder"
-in the 5th-floor packaging lab in MIT.nano, this bond type object file serves to create and update the wire type table.
+in the 5th-floor packaging lab in MIT.nano, this bond type object file serves to create and update the bond type table.
 """
 from db_access import dBAccess
 
@@ -16,7 +16,7 @@ class bondType(dBAccess):
         Deletes the bond type information from the database.
         '''
         self.vals = (None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
-        self.db.delete_row("Type Bond Data", row_val1=type_id, row_val2=bond_id)
+        self.db.delete_row("[Type Bond Data]", row_val1=type_id, row_val2=bond_id)
 
 
     def create_bondtype(self, type_id, bond_id, vals):
@@ -27,7 +27,7 @@ class bondType(dBAccess):
         ex: (type_id, bond_id, chip_id, channel_id, 0.01, 0, 0, 0, 1, 0, None, None, 5, None, 0)
         '''
         self.vals = vals
-        self.db.insert_row("Type Bond Data", vals, row_val1=type_id, row_val2=bond_id)
+        self.db.insert_row("[Type Bond Data]", vals, row_val1=type_id, row_val2=bond_id)
 
 
     def update_bondtype(self, type_id, bond_id, updated_vals, column=None):
@@ -67,7 +67,7 @@ class bondType(dBAccess):
                     self.vals[13] = updated_vals[0]
                 case "yoffset":
                     self.vals[14] = updated_vals[0]
-            self.db.update_cell("Type Bond Data", column, updated_vals[0], row_val1=type_id, row_val2=bond_id)
+            self.db.update_cell("[Type Bond Data]", column, updated_vals[0], row_val1=type_id, row_val2=bond_id)
         else:
             self.vals = updated_vals
-            self.db.update_row("Type Bond Data", updated_vals, row_val1=type_id, row_val2=bond_id)
+            self.db.update_row("[Type Bond Data]", updated_vals, row_val1=type_id, row_val2=bond_id)

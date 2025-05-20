@@ -16,7 +16,7 @@ class wireType(dBAccess):
         Deletes the wiretype information from the database.
         '''
         self.vals = (None, None, False, False, None, None, False, None, False, False, False)
-        self.db.delete_row("Wire Types", row_val1=type_id)
+        self.db.delete_row('[Wire Types]', row_val1=type_id)
 
 
     def create_wiretype(self, type_id, vals):
@@ -27,7 +27,7 @@ class wireType(dBAccess):
         ex: (type_id, None, False, False, None, None, False, None, False, False, False)
         '''
         self.vals = vals
-        self.db.insert_row("Wire Types", vals, row_val1=type_id)
+        self.db.insert_row('[Wire Types]', vals, row_val1=type_id)
 
 
     def update_wiretype(self, type_id, updated_vals, column=None):
@@ -43,7 +43,7 @@ class wireType(dBAccess):
             match column:
                 case "xoffset":
                     self.vals[4] = updated_vals[0]
-            self.db.update_cell("Wire Types", column, updated_vals[0], row_val1=type_id)
+            self.db.update_cell('[Wire Types]', column, updated_vals[0], row_val1=type_id)
         else:
             self.vals = updated_vals
-            self.db.update_row("Wire Types", updated_vals, row_val1=type_id)
+            self.db.update_row('[Wire Types]', updated_vals, row_val1=type_id)
