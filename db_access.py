@@ -130,11 +130,6 @@ class dBAccess:
 
     def insert_row(self, table, updated_vals, row_val1=None, row_val2=None):
         columns = self.columns(table)
-        print(f"\nDebug - Table {table}:")
-        print(f"Columns from database: {columns}")
-        print(f"Number of columns: {len(columns)}")
-        print(f"Values being inserted: {updated_vals}")
-        print(f"Number of values: {len(updated_vals)}")
         
         column_names = ", ".join(columns)
         placeholders = ", ".join(["?"] * len(columns))
