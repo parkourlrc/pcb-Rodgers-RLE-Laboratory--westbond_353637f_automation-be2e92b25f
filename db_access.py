@@ -130,6 +130,12 @@ class dBAccess:
 
     def insert_row(self, table, updated_vals, row_val1=None, row_val2=None):
         columns = self.columns(table)
+        print(f"\nDebug - Table {table}:")
+        print(f"Columns from database: {columns}")
+        print(f"Number of columns: {len(columns)}")
+        print(f"Values being inserted: {updated_vals}")
+        print(f"Number of values: {len(updated_vals)}")
+        
         column_names = ", ".join(columns)
         placeholders = ", ".join(["?"] * len(columns))
 
@@ -143,6 +149,7 @@ class dBAccess:
             self.conn.commit()
         except Exception as e:
             print(f"Error updating/inserting row into {table}: {e}")
+            print(f"SQL query would have been: INSERT INTO {table} ({column_names}) VALUES ({placeholders})")
 
 
     def delete_row(self, table, row_val1=None, row_val2=None):

@@ -140,8 +140,6 @@ class Top(syncChips):
         else:
             mach_bp_a = self.virt_point_to_mach_point(bp_a[0], bp_a[1], self.mach_or_x, self.mach_or_y)
             mach_bp_b = self.virt_point_to_mach_point(bp_b[0], bp_b[1], self.mach_or_x, self.mach_or_y)
-            print("virt: ", bp_a, bp_b)
-            print("mach: ", mach_bp_a, mach_bp_b)
             chip_pair = (chip_a, chip_b)
 
             # Find Wiretype ID; create if not there
@@ -211,6 +209,7 @@ class Top(syncChips):
             except:
                 self.bondtypes[(wiretype_id, bond_id)].update_bondtype(wiretype_id, bond_id, bondtype_vals)
 
+        print("Chips: ", self.chip_objs)
         print("Chip Aligns: ", self.chipaligns)
         print("Patterns: ", self.patterns)
         print("Channels: ", self.channels)
