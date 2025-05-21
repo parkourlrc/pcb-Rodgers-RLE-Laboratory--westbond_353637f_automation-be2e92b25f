@@ -105,7 +105,7 @@ class dBAccess:
             self.conn.commit()
                 
         except Exception as e:
-            print(f"Error updating cell: {e}")
+            print(f"Error updating cell in {table}: {e}")
 
 
     def update_row(self, table, updated_vals, row_val1=None, row_val2=None):
@@ -125,7 +125,7 @@ class dBAccess:
                 self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
             self.conn.commit()
         except Exception as e:
-            print(f"Error updating/inserting row: {e}")
+            print(f"Error updating/inserting row into {table}: {e}")
 
 
     def insert_row(self, table, updated_vals, row_val1=None, row_val2=None):
@@ -142,7 +142,7 @@ class dBAccess:
                 self.cursor.execute(f"INSERT INTO {table} ({column_names}) VALUES ({placeholders})", updated_vals)
             self.conn.commit()
         except Exception as e:
-            print(f"Error updating/inserting row: {e}")
+            print(f"Error updating/inserting row into {table}: {e}")
 
 
     def delete_row(self, table, row_val1=None, row_val2=None):
@@ -159,7 +159,7 @@ class dBAccess:
                 return
             self.conn.commit()
         except Exception as e:
-            print(f"Error deleting row: {e}")    
+            print(f"Error deleting row from {table}: {e}")    
 
 
 ### Example ###
