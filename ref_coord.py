@@ -62,8 +62,8 @@ class refCoord(gdsSearch):
         int_y = dbu_conv * virt_y
 
         #convert from um to mils
-        int_x = self.um_to_mils(int_x)
-        int_y = self.um_to_mils(int_y)
+        int_x = self.um_to_inches(int_x)
+        int_y = self.um_to_inches(int_y)
 
         # apply virt to mach origin shift
         mach_x = int_x + mach_or_x
@@ -72,15 +72,15 @@ class refCoord(gdsSearch):
         return mach_x, mach_y
     
 
-    def mils_to_um(self, mils):
+    def inches_to_um(self, mils):
         """Converts mils (thousandths of an inch) to micrometers (um)."""
-        um = mils * 25.4
+        um = mils * 25400
         return um
 
 
-    def um_to_mils(self, um):
+    def um_to_inches(self, um):
         """Converts micrometers (um) to mils (thousandths of an inch)."""
-        mils = um / 25.4
+        mils = um / 25400
         return mils
 
 
