@@ -130,41 +130,27 @@ class dBAccess:
 
     def insert_row(self, table, updated_vals, row_val1=None, row_val2=None):
         columns = self.columns(table)
-        print(f"\nDebug - Table {table}:")
-        print(f"Columns from database: {columns}")
-        print(f"Number of columns: {len(columns)}")
-        print(f"Values being inserted: {updated_vals}")
-        print(f"Number of values: {len(updated_vals)}")
         
         # Remove any square brackets from table name for the query
         clean_table = table.strip('[]')
-        column_names = ", ".join(columns)
+        
+        # Use exact column names from the database
+        column_names = ", ".join([f"[{col}]" for col in columns])
         placeholders = ", ".join(["?"] * len(columns))
+        print(column_names)
         
         # Construct the full query
         query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES ({placeholders})"
-        print(f"Full SQL query: {query}")
-        print(f"Number of placeholders in query: {query.count('?')}")
-
+        
+        # Convert updated_vals to a tuple if it isn't already
+        if not isinstance(updated_vals, tuple):
+            updated_vals = tuple(updated_vals)
         try:
-            if row_val1 is not None and row_val2 is not None:
-                self.cursor.execute(query, updated_vals)
-            elif row_val1 is not None:
-                self.cursor.execute(query, updated_vals)
-            elif row_val2 is not None:
-                self.cursor.execute(query, updated_vals)
-            else:
-                self.cursor.execute(query, updated_vals)
+            # Execute the query with the tuple of values
+            self.cursor.execute(query, updated_vals)
             self.conn.commit()
         except Exception as e:
             print(f"Error updating/inserting row into {table}: {e}")
-            print(f"Error type: {type(e)}")
-            print(f"Error args: {e.args}")
-            # Try to get more details about the query
-            try:
-                print(f"Query parameters: {self.cursor.getparams()}")
-            except:
-                print("Could not get query parameters")
 
 
     def delete_row(self, table, row_val1=None, row_val2=None):
