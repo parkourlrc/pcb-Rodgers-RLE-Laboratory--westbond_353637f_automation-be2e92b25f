@@ -137,7 +137,7 @@ class dBAccess:
         # Use exact column names from the database
         column_names = ", ".join([f"[{col}]" for col in columns])
         placeholders = ", ".join(["?"] * len(columns))
-        print(column_names)
+        # print(column_names)
         
         # Construct the full query
         query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES ({placeholders})"

@@ -75,6 +75,8 @@ class Top(syncChips):
                     self.chipaligns[(chip_id, chipalign_id)].create_chipalign(chip_id, chipalign_id, chipalign_vals)
                 except:
                     self.chipaligns[(chip_id, chipalign_id)].update_chipalign(chip_id, chipalign_id, chipalign_vals)
+            else:
+                continue
 
 
     def make_connection(self, chip_a, bp_a, chip_b=None, bp_b=None):
@@ -163,51 +165,44 @@ class Top(syncChips):
             except:
                 self.wires[wire_id].update_wire(wire_id, wiretype_id, wire_vals)
 
-            # Create the Pattern
-            pattern_id = len(self.patterns)
-            self.patterns[pattern_id] = Pattern(self.db)
-            pattern_vals = (pattern_id, 50, 50, 100, 100, 500, 15, 15, None)
-            try:
-                self.patterns[pattern_id].create_pattern(pattern_id, pattern_vals)
-            except:
-                self.patterns[pattern_id].update_pattern(pattern_id, pattern_vals)
+            # Create the Pattern, Bond Align, Bond, Bond Type, and Bond Align
+            for i in range(0,2):
+                match i:
+                    case 0:
+                        mach_bp = mach_bp_a
+                    case 1:
+                        mach_bp = mach_bp_b
 
-            # Create the Bond Align
-            bondalign_id = len(self.bondaligns)
-            self.bondaligns[bondalign_id] = bondAlign(self.db)
-            bondalign_vals = (bondalign_id, 0, pattern_id, 0, 0)
-            try:
-                self.bondaligns[bondalign_id].create_bondalign(bondalign_id, bondalign_vals)
-            except:
-                self.bondaligns[bondalign_id].update_bondalign(bondalign_id, bondalign_vals)
+                pattern_id = len(self.patterns)
+                self.patterns[pattern_id] = Pattern(self.db)
+                pattern_vals = (pattern_id, 50, 50, 100, 100, 500, 15, 15, None)
+                try:
+                    self.patterns[pattern_id].create_pattern(pattern_id, pattern_vals)
+                except:
+                    self.patterns[pattern_id].update_pattern(pattern_id, pattern_vals) 
 
-            # Create the Bond and Bond Type
-            bond_id = 1
-            self.bonds[(wire_id, bond_id)] = Bond(self.db)
-            bond_vals =  (wire_id, bond_id, mach_bp_a[0], mach_bp_a[1], bondalign_id)
-            try:
-                self.bonds[(wire_id, bond_id)].create_bond(wire_id, bond_id, bond_vals)
-            except:
-                self.bonds[(wire_id, bond_id)].update_bond(wire_id, bond_id, bond_vals)
+                bondalign_id = len(self.bondaligns)
+                self.bondaligns[bondalign_id] = bondAlign(self.db)
+                bondalign_vals = (bondalign_id, 0, pattern_id, 0, 0)
+                try:
+                    self.bondaligns[bondalign_id].create_bondalign(bondalign_id, bondalign_vals)
+                except:
+                    self.bondaligns[bondalign_id].update_bondalign(bondalign_id, bondalign_vals)
 
-            self.bondtypes[(wiretype_id, bond_id)] = bondType(self.db)
-            bondtype_vals = (wiretype_id, bond_id, chip_a, self.channel_id, 0.006, 0.02, 0, 0.03, None, None, None, None, None, 90, 0)
-            try:
-                self.bondtypes[(wiretype_id, bond_id)].create_bondtype(wiretype_id, bond_id, bondtype_vals)
-            except:
-                self.bondtypes[(wiretype_id, bond_id)].update_bondtype(wiretype_id, bond_id, bondtype_vals)
+                bond_id = 1 + i
+                self.bonds[(wire_id, bond_id)] = Bond(self.db)
+                bond_vals =  (wire_id, bond_id, mach_bp[0], mach_bp[1], bondalign_id)
+                try:
+                    self.bonds[(wire_id, bond_id)].create_bond(wire_id, bond_id, bond_vals)
+                except:
+                    self.bonds[(wire_id, bond_id)].update_bond(wire_id, bond_id, bond_vals)
 
-            bond_id = 2
-            self.bonds[(wire_id, bond_id)] = Bond(self.db)
-            bond_vals =  (wire_id, bond_id, mach_bp_b[0], mach_bp_b[1], bondalign_id)
-            self.bonds[(wire_id, bond_id)].create_bond(wire_id, bond_id, bond_vals)
-
-            self.bondtypes[(wiretype_id, bond_id)] = bondType(self.db)
-            bondtype_vals = (wiretype_id, bond_id, chip_a, self.channel_id, 0.006, 0, 0, 0, 1, None, None, None, None, None, 0)
-            try:
-                self.bondtypes[(wiretype_id, bond_id)].create_bondtype(wiretype_id, bond_id, bondtype_vals)
-            except:
-                self.bondtypes[(wiretype_id, bond_id)].update_bondtype(wiretype_id, bond_id, bondtype_vals)
+                self.bondtypes[(wiretype_id, bond_id)] = bondType(self.db)
+                bondtype_vals = (wiretype_id, bond_id, chip_a, self.channel_id, 0.006, 0.02, 0, 0.03, None, None, None, None, None, 90, 0)
+                try:
+                    self.bondtypes[(wiretype_id, bond_id)].create_bondtype(wiretype_id, bond_id, bondtype_vals)
+                except:
+                    self.bondtypes[(wiretype_id, bond_id)].update_bondtype(wiretype_id, bond_id, bondtype_vals)
 
         print("Chips: ", self.chip_objs)
         print("Chip Aligns: ", self.chipaligns)
