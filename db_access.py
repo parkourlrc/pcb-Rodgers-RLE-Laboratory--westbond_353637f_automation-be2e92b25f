@@ -160,16 +160,22 @@ class dBAccess:
         column_names = ", ".join([f"[{col}]" for col in columns])
         placeholders = ", ".join(["?"] * len(columns))
         
-        # Construct the full query
-        query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES ({placeholders})"
-        
-        # Convert vals to a tuple if it isn't already
         if not isinstance(vals, tuple):
             vals = tuple(vals)
+
         try:
-            # Execute the query with the tuple of values
-            self.cursor.execute(query, vals)
-            self.conn.commit()
+            if "?" in column_names:
+                query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES {vals}"
+
+                # Execute the query with the tuple of values
+                self.cursor.execute(query)
+                self.conn.commit()
+            else: 
+                query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES ({placeholders})"
+
+                # Execute the query with the tuple of values
+                self.cursor.execute(query, vals)
+                self.conn.commit()
         except Exception as e:
             print(f"Error inserting row into {table}: {e}")
 

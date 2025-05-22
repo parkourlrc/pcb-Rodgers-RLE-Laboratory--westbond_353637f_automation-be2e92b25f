@@ -228,6 +228,10 @@ csv_fp = "C:\\Users\\kyleh\\Downloads\\bp_input_v2.csv"
 top = Top(db_fp, input_csv_file_path=csv_fp)
 bp_a = top.chip_objs[1].bond_pad_centers[1]
 bp_b = top.chip_objs[2].bond_pad_centers[1]
+bp_c = top.chip_objs[1].bond_pad_centers[2]
+bp_d = top.chip_objs[2].bond_pad_centers[2]
 top.make_connection(chip_a=1, bp_a=bp_a, chip_b=2, bp_b=bp_b)
+top.make_connection(chip_a=1, bp_a=bp_c, chip_b=2, bp_b=bp_d)
+
 
 top.db.close()
