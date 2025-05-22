@@ -77,6 +77,21 @@ class dBAccess:
             print(row)
 
 
+    def read_all_rows(self, table):
+        """Read and print all rows from a table for debugging purposes."""
+        try:
+            rows = self.cursor.execute(f"SELECT * FROM [{table}]").fetchall()
+            columns = self.columns(table)
+            print(f"\nContents of table [{table}]:")
+            print("Columns:", columns)
+            for row in rows:
+                print(row)
+            return rows
+        except Exception as e:
+            print(f"Error reading table {table}: {e}")
+            return None
+
+
     def read_col(self, table, column):
         col = self.cursor.execute(f"SELECT {column} FROM {table};").fetchall()
         print(col)
@@ -128,7 +143,14 @@ class dBAccess:
             print(f"Error updating/inserting row into {table}: {e}")
 
 
-    def insert_row(self, table, updated_vals, row_val1=None, row_val2=None):
+    def insert_row(self, table, vals):
+        """
+        Inserts a new row into the specified table.
+        
+        Args:
+            table (str): Name of the table to insert into
+            vals (tuple): Tuple of values to insert, matching the table's columns in order
+        """
         columns = self.columns(table)
         
         # Remove any square brackets from table name for the query
@@ -137,20 +159,19 @@ class dBAccess:
         # Use exact column names from the database
         column_names = ", ".join([f"[{col}]" for col in columns])
         placeholders = ", ".join(["?"] * len(columns))
-        # print(column_names)
         
         # Construct the full query
         query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES ({placeholders})"
         
-        # Convert updated_vals to a tuple if it isn't already
-        if not isinstance(updated_vals, tuple):
-            updated_vals = tuple(updated_vals)
+        # Convert vals to a tuple if it isn't already
+        if not isinstance(vals, tuple):
+            vals = tuple(vals)
         try:
             # Execute the query with the tuple of values
-            self.cursor.execute(query, updated_vals)
+            self.cursor.execute(query, vals)
             self.conn.commit()
         except Exception as e:
-            print(f"Error updating/inserting row into {table}: {e}")
+            print(f"Error inserting row into {table}: {e}")
 
 
     def delete_row(self, table, row_val1=None, row_val2=None):
@@ -168,6 +189,16 @@ class dBAccess:
             self.conn.commit()
         except Exception as e:
             print(f"Error deleting row from {table}: {e}")    
+
+
+    def clear_table(self, table):
+        """Clear all rows from a table."""
+        try:
+            self.cursor.execute(f"DELETE FROM [{table}]")
+            self.conn.commit()
+            # print(f"Cleared table [{table}]")
+        except Exception as e:
+            print(f"Error clearing table {table}: {e}")
 
 
 ### Example ###

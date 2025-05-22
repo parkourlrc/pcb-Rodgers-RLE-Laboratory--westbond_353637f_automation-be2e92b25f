@@ -19,15 +19,14 @@ class Channel(dBAccess):
         self.db.delete_row("Channels", row_val1=channel_id)
 
 
-    def create_channel(self, channel_id, vals):
+    def create_channel(self, vals):
         '''
         Creates a new channel information entry in the database.
-
-        updated_vals is a tuple of the form (Channel_ID (int), USPower (int), USTime (int), Force (int))
+        vals is a tuple of the form (Channel_ID (int), USPower (int), USTime (int), Force (int))
         ex: (channel_id, 3, 30, 30)
         '''
         self.vals = vals
-        self.db.insert_row("Channels", vals, row_val1=channel_id)
+        self.db.insert_row("Channels", vals)
 
 
     def update_channel(self, channel_id, updated_vals, column=None):

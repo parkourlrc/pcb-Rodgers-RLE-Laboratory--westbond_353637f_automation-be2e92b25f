@@ -19,15 +19,14 @@ class bondType(dBAccess):
         self.db.delete_row("[Type Bond Data]", row_val1=type_id, row_val2=bond_id)
 
 
-    def create_bondtype(self, type_id, bond_id, vals):
+    def create_bondtype(self, vals):
         '''
         Creates a new bond type information entry in the database.
-
-        updated_vals is a tuple of the form  (Type_ID (int), Bond_ID (int), Chip_ID (int), Channel_ID (int), Search (float), ZbeforeY (float), BackBend (float), Loop (float), ClampCode (int), ApproachSpeed (float), LiftOffSpeed (float), LoopingSpeed (float), SettlingTime (float), LoopFactor (float), YOffset (float)
+        vals is a tuple of the form (Type_ID (int), Bond_ID (int), Chip_ID (int), Channel_ID (int), Search (float), ZbeforeY (float), BackBend (float), Loop (float), ClampCode (int), ApproachSpeed (float), LiftOffSpeed (float), LoopingSpeed (float), SettlingTime (float), LoopFactor (float), YOffset (float))
         ex: (type_id, bond_id, chip_id, channel_id, 0.01, 0, 0, 0, 1, 0, None, None, 5, None, 0)
         '''
         self.vals = vals
-        self.db.insert_row("[Type Bond Data]", vals, row_val1=type_id, row_val2=bond_id)
+        self.db.insert_row("[Type Bond Data]", vals)
 
 
     def update_bondtype(self, type_id, bond_id, updated_vals, column=None):

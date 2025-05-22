@@ -19,15 +19,14 @@ class wireType(dBAccess):
         self.db.delete_row('[Wire Types]', row_val1=type_id)
 
 
-    def create_wiretype(self, type_id, vals):
+    def create_wiretype(self, vals):
         '''
         Creates a new wiretype information entry in the database.
-
-        updated_vals is a tuple of the form (Type_ID (int),	CrtklBond (int), Straight (Bool), Parallel (Bool), XOffset (float), PrlelType (int), SnapAngle (Bool), TailModifier (float), SecurityBond (Bool), NoTableTear (Bool), StitchOnBall (Bool))
+        vals is a tuple of the form (Type_ID (int), CrtklBond (int), Straight (Bool), Parallel (Bool), XOffset (float), PrlelType (int), SnapAngle (Bool), TailModifier (float), SecurityBond (Bool), NoTableTear (Bool), StitchOnBall (Bool))
         ex: (type_id, None, False, False, None, None, False, None, False, False, False)
         '''
         self.vals = vals
-        self.db.insert_row('[Wire Types]', vals, row_val1=type_id)
+        self.db.insert_row('[Wire Types]', vals)
 
 
     def update_wiretype(self, type_id, updated_vals, column=None):

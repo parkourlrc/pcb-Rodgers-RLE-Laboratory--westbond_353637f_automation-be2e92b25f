@@ -91,15 +91,14 @@ class Chip(refCoord, dBAccess):
         self.db.delete_row("Chips", row_val1=chip_id)
 
 
-    def create_chip(self, chip_id, vals):
+    def create_chip(self, vals):
         '''
         Creates a new chip information entry in the database.
-
-        updated_vals is a tuple of the form (chip_id (int), description (str), surface (float), xcorrect (float), ycorrect (float), errangle (float), nox (bool), noy (bool), skipalign (bool))
+        vals is a tuple of the form (chip_id (int), description (str), surface (float), xcorrect (float), ycorrect (float), errangle (float), nox (bool), noy (bool), skipalign (bool))
         ex: (chip_id, None, surface, xcorrect, ycorrect, errangle, False, False, False)
         '''
         self.vals = vals
-        self.db.insert_row("Chips", vals, row_val1=chip_id)
+        self.db.insert_row("Chips", vals)
 
 
     def update_chip(self, chip_id, updated_vals, column=None):

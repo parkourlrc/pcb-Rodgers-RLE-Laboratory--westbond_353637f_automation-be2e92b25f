@@ -19,15 +19,14 @@ class Pattern(dBAccess):
         self.db.delete_row("Patterns", row_val1=pattern_id)
 
 
-    def create_pattern(self, pattern_id, vals):
+    def create_pattern(self, vals):
         '''
         Creates a new pattern information entry in the database.
-
-        updated_vals is a tuple of the form (Pattern_ID (int), Height (int), Width (int), ToleranceX (int), ToleranceY (int), Threshold (int), InnerIntensity (int), OuterIntensity (int), Image (BLOB))
+        vals is a tuple of the form (Pattern_ID (int), Height (int), Width (int), ToleranceX (int), ToleranceY (int), Threshold (int), InnerIntensity (int), OuterIntensity (int), Image (BLOB))
         ex: (pattern_id, 50, 50, 100, 100, 500, 15, 15, None)
         '''
         self.vals = vals
-        self.db.insert_row("Patterns", vals, row_val1=pattern_id)
+        self.db.insert_row("Patterns", vals)
 
 
     def update_pattern(self, pattern_id, updated_vals, column=None):

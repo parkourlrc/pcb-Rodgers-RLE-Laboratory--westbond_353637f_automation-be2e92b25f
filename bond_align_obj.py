@@ -19,15 +19,14 @@ class bondAlign(dBAccess):
         self.db.delete_row("[Bond Aligns]", row_val1=bondalign_id)
 
 
-    def create_bondalign(self, bondalign_id, vals):
+    def create_bondalign(self, vals):
         '''
         Creates a new bond align information entry in the database.
-
-        updated_vals is a tuple of the form  (BondAlign_ID (int), Focus (int), Pattern_ID (int), AltBP1_ID (int), AltBP2_ID (int))
+        vals is a tuple of the form (BondAlign_ID (int), Focus (int), Pattern_ID (int), AltBP1_ID (int), AltBP2_ID (int))
         ex: (bondalign_id, None, pattern_id, None, None)
         '''
         self.vals = vals
-        self.db.insert_row("[Bond Aligns]", vals, row_val1=bondalign_id)
+        self.db.insert_row("[Bond Aligns]", vals)
 
 
     def update_bondalign(self, bondalign_id, updated_vals, column=None):

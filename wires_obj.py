@@ -19,15 +19,14 @@ class Wires(dBAccess):
         self.db.delete_row("Wires", row_val1=wire_id, row_val2=type_id)
 
 
-    def create_wire(self, wire_id, type_id, vals):
+    def create_wire(self, vals):
         '''
         Creates a new wire information entry in the database.
-
-        updated_vals is a tuple of the form (Wire_ID (int), Type_ID (int), NoTableTear (Bool))
+        vals is a tuple of the form (Wire_ID (int), Type_ID (int), NoTableTear (Bool))
         ex: (wire_id, type_id, True)
         '''
         self.vals = vals
-        self.db.insert_row("Wires", vals, row_val1=wire_id, row_val2=type_id)
+        self.db.insert_row("Wires", vals)
 
 
     def update_wire(self, wire_id, type_id, updated_vals, column=None):

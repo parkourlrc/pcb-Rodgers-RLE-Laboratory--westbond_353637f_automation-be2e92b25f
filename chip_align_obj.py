@@ -19,15 +19,14 @@ class chipAlign(dBAccess):
         self.db.delete_row("[Chip Aligns]", row_val1=chip_id, row_val2=chipalign_id)
 
 
-    def create_chipalign(self, chip_id, chipalign_id, vals):
+    def create_chipalign(self, vals):
         '''
         Creates a new chip align information entry in the database.
-
-        updated_vals is a tuple of the form  (Chip_ID (int), ChipAlign_ID (int), XAlign (float), YAlign (float), Focus (float), Pattern_ID (int), AltCP1_ID (int), AltCP2_ID (int), InnerIntensity (int), OuterIntensity (int))
+        vals is a tuple of the form (Chip_ID (int), ChipAlign_ID (int), XAlign (float), YAlign (float), Focus (float), Pattern_ID (int), AltCP1_ID (int), AltCP2_ID (int), InnerIntensity (int), OuterIntensity (int))
         ex: (chip_id, chipalign_id, xalign, yalign, 0.35, pattern_id, None, None, 15, 15)
         '''
         self.vals = vals
-        self.db.insert_row("[Chip Aligns]", vals, row_val1=chip_id, row_val2=chipalign_id)
+        self.db.insert_row("[Chip Aligns]", vals)
 
 
     def update_chipalign(self, chip_id, chipalign_id, updated_vals, column=None):

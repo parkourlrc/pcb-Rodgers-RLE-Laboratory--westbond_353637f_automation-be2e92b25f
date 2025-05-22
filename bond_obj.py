@@ -20,15 +20,14 @@ class Bond(dBAccess):
         self.db.delete_row("Bonds", row_val1=wire_id, row_val2=bond_id)
 
 
-    def create_bond(self, wire_id, bond_id, vals):
+    def create_bond(self, vals):
         '''
         Creates a new bond information entry in the database.
-
-        updated_vals is a tuple of the form (wire_id (int), bond_id (int), xcoord (float), ycoord (float), bondalign_id (int))
+        vals is a tuple of the form (wire_id (int), bond_id (int), xcoord (float), ycoord (float), bondalign_id (int))
         ex: (wire_id, bond_id, xcoord, ycoord, None)
         '''
         self.vals = vals
-        self.db.insert_row("Bonds", vals, row_val1=wire_id, row_val2=bond_id)
+        self.db.insert_row("Bonds", vals)
 
 
     def update_bond(self, wire_id, bond_id, updated_vals, column=None):
