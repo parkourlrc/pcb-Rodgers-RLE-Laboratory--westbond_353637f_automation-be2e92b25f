@@ -102,7 +102,7 @@ class Top(syncChips):
             try:
                 self.wiretypes[wiretype_id].create_wiretype(wiretype_vals)
             except:
-                self.wiretypes[wiretype_id].update_wiretype(wiretype_vals)
+                self.wiretypes[wiretype_id].update_wiretype(wiretype_id, wiretype_vals)
 
             # Create new Wire
             self.wires[wire_id] = Wires(self.db)
@@ -110,7 +110,7 @@ class Top(syncChips):
             try:
                 self.wires[wire_id].create_wire(wire_vals)
             except:
-                self.wires[wire_id].update_wire(wire_vals)
+                self.wires[wire_id].update_wire(wire_id, wiretype_id, wire_vals)
 
             # Create the Pattern
             pattern_id = 0
@@ -119,7 +119,7 @@ class Top(syncChips):
             try:
                 self.patterns[pattern_id].create_pattern(pattern_vals)
             except:
-                self.patterns[pattern_id].update_pattern(pattern_vals)
+                self.patterns[pattern_id].update_pattern(pattern_id, pattern_vals)
 
             # Create the Bond Align
             bondalign_id = 0
@@ -128,7 +128,7 @@ class Top(syncChips):
             try:
                 self.bondaligns[bondalign_id].create_bondalign(bondalign_vals)
             except:
-                self.bondaligns[bondalign_id].update_bondalign(bondalign_vals)
+                self.bondaligns[bondalign_id].update_bondalign(bondalign_id, bondalign_vals)
 
             # Create the Bond
             self.bonds[(wire_id, bond_id)] = Bond(self.db)
@@ -159,7 +159,7 @@ class Top(syncChips):
                 try:
                     self.wiretypes[chip_pair].create_wiretype(wiretype_vals)
                 except:
-                    self.wiretypes[chip_pair].update_wiretype(wiretype_vals) 
+                    self.wiretypes[chip_pair].update_wiretype(wiretype_id, wiretype_vals) 
 
             wiretype_id = self.wiretypes[chip_pair].vals[0]
 
@@ -170,7 +170,7 @@ class Top(syncChips):
             try:
                 self.wires[wire_id].create_wire(wire_vals)
             except:
-                self.wires[wire_id].update_wire(wire_vals)
+                self.wires[wire_id].update_wire(wire_id, wiretype_id, wire_vals)
 
             # Create the Pattern, Bond Align, Bond, Bond Type, and Bond Align
             for i in range(0,2):
@@ -186,7 +186,7 @@ class Top(syncChips):
                 try:
                     self.patterns[pattern_id].create_pattern(pattern_vals)
                 except:
-                    self.patterns[pattern_id].update_pattern(pattern_vals) 
+                    self.patterns[pattern_id].update_pattern(pattern_id, pattern_vals) 
 
                 bondalign_id = len(self.bondaligns)
                 self.bondaligns[bondalign_id] = bondAlign(self.db)
@@ -194,7 +194,7 @@ class Top(syncChips):
                 try:
                     self.bondaligns[bondalign_id].create_bondalign(bondalign_vals)
                 except:
-                    self.bondaligns[bondalign_id].update_bondalign(bondalign_vals)
+                    self.bondaligns[bondalign_id].update_bondalign(bondalign_id, bondalign_vals)
 
                 bond_id = 1 + i
                 self.bonds[(wire_id, bond_id)] = Bond(self.db)
@@ -222,7 +222,7 @@ class Top(syncChips):
         print("Bonds: ", self.bonds)
 
 
-db_fp = "C:\\Users\\kyleh\\Downloads\\KH_TEST.mdb"
+db_fp = "C:\\Users\\kyleh\\Downloads\\KH_TEST_2.mdb"
 csv_fp = "C:\\Users\\kyleh\\Downloads\\bp_input_v2.csv"
 
 top = Top(db_fp, input_csv_file_path=csv_fp)
