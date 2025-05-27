@@ -4,6 +4,10 @@ in the 5th-floor packaging lab in MIT.nano, this database access file serves to 
 which will ultimately be fed to the machine. The Python package used is pyodbc.
 """
 import pyodbc
+import os
+import jaydebeapi
+import jpype
+
 
 class dBAccess:
     """
@@ -14,25 +18,62 @@ class dBAccess:
 
         self.tables = ["Bond Aligns", "Bonds", "Channels", "Chip Aligns", "Chips", "Copies", "Data Flags", "Device Variables", "Patterns", "Type Bond Data", "Wires", "Wire Types"]
 
-        self.conn_str = self.form_conn_str()
+        base_dir = "/Users/sfnagle/ucanaccess/ucanaccess-5.0.1"
+
+        # JVM path — make sure this file exists
+        jvm_path = "/usr/local/Cellar/openjdk/23.0.2/libexec/openjdk.jdk/Contents/Home/lib/server/libjvm.dylib"
+
+        # List all required JARs
+        jars = [
+            os.path.join(base_dir, "ucanaccess-5.0.1.jar"),
+            os.path.join(base_dir, "lib", "hsqldb-2.5.0.jar"),
+            os.path.join(base_dir, "lib", "jackcess-3.0.1.jar"),
+            os.path.join(base_dir, "lib", "jackcess-encrypt-3.0.0.jar"),
+            os.path.join(base_dir, "lib", "commons-lang3-3.8.1.jar"),
+            os.path.join(base_dir, "lib", "commons-logging-1.2.jar"),
+        ]
+        self.classpath = ":".join(jars)
+
+        # Start JVM if not already running
+        if not jpype.isJVMStarted():
+            jpype.startJVM(jvm_path, f"-Djava.class.path={self.classpath}")
+
         self.connect()
-    
+
 
     def form_conn_str(self):
         return (
             r"DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};"
             f"DBQ={self.file_path};"
         )
-    
+
 
     def connect(self):
         try:
-            self.conn = pyodbc.connect(self.conn_str)
+            # Establish connection
+            self.conn = jaydebeapi.connect(
+                "net.ucanaccess.jdbc.UcanaccessDriver",
+                f"jdbc:ucanaccess://{self.file_path}",
+                ["", ""]
+            )
             self.cursor = self.conn.cursor()
-            # print("Connected successfully!")
+            self.cursor.execute("SELECT * FROM Bonds")  # Replace with a valid table name from your DB
+            for row in self.cursor.fetchall():
+                print(row)
+            print("Connected successfully!")
         except pyodbc.Error as e:
             print(f"Error connecting to database: {e}")
 
+    def sql_literal(self, val):
+        if val is None:
+            return "NULL"
+        elif isinstance(val, str):
+            # Escape single quotes for SQL
+            return "'{}'".format(val.replace("'", "''"))
+        elif isinstance(val, bool):
+            return "TRUE" if val else "FALSE"
+        else:
+            return str(val)
 
     def close(self):
         self.conn.close()
@@ -42,7 +83,7 @@ class dBAccess:
     def columns(self, table):
         self.cursor.execute(f"SELECT * FROM {table}")
         return [column[0] for column in self.cursor.description]
-    
+
 
     def read_table(self, table):
         rows = self.cursor.execute(f"SELECT * FROM {table}").fetchall()
@@ -118,7 +159,6 @@ class dBAccess:
             elif row_val2 is not None:
                 self.cursor.execute(f"UPDATE {table} SET {column} = {updated_val} WHERE {columns[1]} = {row_val2};")
             self.conn.commit()
-                
         except Exception as e:
             print(f"Error updating cell in {table}: {e}")
 
@@ -165,12 +205,13 @@ class dBAccess:
 
         try:
             if "?" in column_names:
+                vals = "(" + ", ".join(self.sql_literal(v) for v in vals) + ")"
                 query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES {vals}"
 
                 # Execute the query with the tuple of values
                 self.cursor.execute(query)
                 self.conn.commit()
-            else: 
+            else:
                 query = f"INSERT INTO [{clean_table}] ({column_names}) VALUES ({placeholders})"
 
                 # Execute the query with the tuple of values

@@ -39,13 +39,12 @@ class Channel(dBAccess):
         ex: (channel_id, 3, 30, 30)
         '''
         if column:
-            match column:
-                case "us_power":
-                    self.vals[1] = updated_vals[0]
-                case "us_time":
-                    self.vals[2] = updated_vals[0]
-                case "force":
-                    self.vals[3] = updated_vals[0]
+            if column == "us_power":
+                self.vals[1] = updated_vals[0]
+            elif column == "us_time":
+                self.vals[2] = updated_vals[0]
+            elif column == "force":
+                self.vals[3] = updated_vals[0]
             self.db.update_cell("Channels", column, updated_vals[0], row_val1=channel_id)
         else:
             self.vals = updated_vals

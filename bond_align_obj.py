@@ -39,9 +39,8 @@ class bondAlign(dBAccess):
         ex: (bondalign_id, None, pattern_id, None, None)
         '''
         if column:
-            match column:
-                case "pattern_id":
-                    self.vals[2] = updated_vals[0]
+            if column == "pattern_id":
+                self.vals[2] = updated_vals[0]
             self.db.update_cell("[Bond Aligns]", column, updated_vals[0], row_val1=bondalign_id)
         else:
             self.vals = updated_vals

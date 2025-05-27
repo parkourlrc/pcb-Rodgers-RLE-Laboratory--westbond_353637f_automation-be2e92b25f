@@ -34,14 +34,13 @@ class wireType(dBAccess):
         Updates the wiretype information in the database.
 
         column determines if a specific cell at the column is being updated or if the entire row is being updated
-        
+
         updated_vals is a tuple of the form (Type_ID (int), CrtklBond (int), Straight (Bool), Parallel (Bool), XOffset (float), PrlelType (int), SnapAngle (Bool), TailModifier (float), SecurityBond (Bool), NoTableTear (Bool), StitchOnBall (Bool))
         ex: (type_id, None, False, False, None, None, False, None, False, False, False)
         '''
         if column:
-            match column:
-                case "xoffset":
-                    self.vals[4] = updated_vals[0]
+            if column == "xoffset":
+                self.vals[4] = updated_vals[0]
             self.db.update_cell('[Wire Types]', column, updated_vals[0], row_val1=type_id)
         else:
             self.vals = updated_vals

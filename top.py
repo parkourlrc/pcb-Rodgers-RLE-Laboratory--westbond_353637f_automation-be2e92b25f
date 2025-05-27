@@ -18,7 +18,7 @@ from sync_chips import syncChips
 class Top(syncChips):
     def __init__(self, db_file_path, top_level_file_path=None, chips_dict=None, input_csv_file_path=None):
         super().__init__(db_file_path, top_level_file_path, chips_dict, input_csv_file_path)
-        
+
         self.chipaligns = {}
         self.patterns = {}
         self.channels = {}
@@ -145,7 +145,7 @@ class Top(syncChips):
                 self.bondtypes[(wiretype_id, bond_id)].create_bondtype(bondtype_vals)
             except:
                 self.bondtypes[(wiretype_id, bond_id)].update_bondtype(wiretype_id, bond_id, bondtype_vals)
-            
+
         else:
             mach_bp_a = self.virt_point_to_mach_point(bp_a[0], bp_a[1], self.mach_or_x, self.mach_or_y)
             mach_bp_b = self.virt_point_to_mach_point(bp_b[0], bp_b[1], self.mach_or_x, self.mach_or_y)
@@ -154,7 +154,7 @@ class Top(syncChips):
             # Find Wiretype ID; create if not there
             if (chip_pair not in self.wiretypes.keys()):
                 wiretype_id = len(self.wiretypes)
-                self.wiretypes[chip_pair] = wireType(self.db)              
+                self.wiretypes[chip_pair] = wireType(self.db)
                 wiretype_vals = (wiretype_id, None, False, False, None, None, False, None, False, False, False)
                 try:
                     self.wiretypes[chip_pair].create_wiretype(wiretype_vals)
@@ -174,11 +174,10 @@ class Top(syncChips):
 
             # Create the Pattern, Bond Align, Bond, Bond Type, and Bond Align
             for i in range(0,2):
-                match i:
-                    case 0:
-                        mach_bp = mach_bp_a
-                    case 1:
-                        mach_bp = mach_bp_b
+                if i == 0:
+                    mach_bp = mach_bp_a
+                else:
+                    mach_bp = mach_bp_b
 
                 pattern_id = len(self.patterns)
                 self.patterns[pattern_id] = Pattern(self.db)
@@ -222,8 +221,8 @@ class Top(syncChips):
         print("Bonds: ", self.bonds)
 
 
-db_fp = "C:\\Users\\kyleh\\Downloads\\KH_TEST_2.mdb"
-csv_fp = "C:\\Users\\kyleh\\Downloads\\bp_input_v2.csv"
+db_fp = "Test Files/NAGLE_TEST_20250523.mdb"
+csv_fp = "Test Files/bp_input_v2.csv"
 
 top = Top(db_fp, input_csv_file_path=csv_fp)
 bp_a = top.chip_objs[1].bond_pad_centers[1]

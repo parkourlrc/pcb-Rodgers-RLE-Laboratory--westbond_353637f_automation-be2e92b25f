@@ -39,33 +39,32 @@ class bondType(dBAccess):
         ex: (type_id, bond_id, chip_id, channel_id, 0.01, 0, 0, 0, 1, 0, None, None, 5, None, 0)
         '''
         if column:
-            match column:
-                case "chip_id":
-                    self.vals[2] = updated_vals[0]
-                case "channel_id":
-                    self.vals[3] = updated_vals[0]
-                case "search":
-                    self.vals[4] = updated_vals[0]
-                case "zbeforey":
-                    self.vals[5] = updated_vals[0]
-                case "backbend":
-                    self.vals[6] = updated_vals[0]
-                case "loop":
-                    self.vals[7] = updated_vals[0]
-                case "clampcode":
-                    self.vals[8] = updated_vals[0]
-                case "approachspeed":
-                    self.vals[9] = updated_vals[0]
-                case "liftoffspeed":
-                    self.vals[10] = updated_vals[0]   
-                case "loopingspeed":
-                    self.vals[11] = updated_vals[0]
-                case "settlingtime":
-                    self.vals[12] = updated_vals[0]
-                case "loopfactor":
-                    self.vals[13] = updated_vals[0]
-                case "yoffset":
-                    self.vals[14] = updated_vals[0]
+            if column == "chip_id":
+                self.vals[2] = updated_vals[0]
+            elif column == "channel_id":
+                self.vals[3] = updated_vals[0]
+            elif column == "search":
+                self.vals[4] = updated_vals[0]
+            elif column == "zbeforey":
+                self.vals[5] = updated_vals[0]
+            elif column == "backbend":
+                self.vals[6] = updated_vals[0]
+            elif column == "loop":
+                self.vals[7] = updated_vals[0]
+            elif column == "clampcode":
+                self.vals[8] = updated_vals[0]
+            elif column == "approachspeed":
+                self.vals[9] = updated_vals[0]
+            elif column == "liftoffspeed":
+                self.vals[10] = updated_vals[0]
+            elif column == "loopingspeed":
+                self.vals[11] = updated_vals[0]
+            elif column == "settlingtime":
+                self.vals[12] = updated_vals[0]
+            elif column == "loopfactor":
+                self.vals[13] = updated_vals[0]
+            elif column == "yoffset":
+                self.vals[14] = updated_vals[0]
             self.db.update_cell("[Type Bond Data]", column, updated_vals[0], row_val1=type_id, row_val2=bond_id)
         else:
             self.vals = updated_vals

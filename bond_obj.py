@@ -35,18 +35,17 @@ class Bond(dBAccess):
         Updates the bond information in the database.
 
         column determines if a specific cell at the column is being updated or if the entire row is being updated
-        
+
         updated_vals is a tuple of the form (wire_id (int), bond_id (int), xcoord (float), ycoord (float), bond_align_id (float))
         ex: (wire_id, bond_id, xcoord, ycoord, None)
         '''
         if column:
-            match column:
-                case "xcoord":
-                    self.vals[2] = updated_vals[0]
-                case "ycoord":
-                    self.vals[3] = updated_vals[0]
-                case "bondalign_id":
-                    self.vals[4] = updated_vals[0]
+            if column == "xcoord":
+                self.vals[2] = updated_vals[0]
+            elif column == "ycoord":
+                self.vals[3] = updated_vals[0]
+            elif column == "bondalign_id":
+                self.vals[4] = updated_vals[0]
             self.db.update_cell("Bonds", column, updated_vals[0], row_val1=wire_id, row_val2=bond_id)
         else:
             self.vals = updated_vals

@@ -39,19 +39,18 @@ class chipAlign(dBAccess):
         ex: (chip_id, chipalign_id, xalign, yalign, 0.35, pattern_id, None, None, 15, 15)
         '''
         if column:
-            match column:
-                case "xalign":
-                    self.vals[2] = updated_vals[0]
-                case "yalign":
-                    self.vals[3] = updated_vals[0]
-                case "focus":
-                    self.vals[4] = updated_vals[0]
-                case "pattern_id":
-                    self.vals[5] = updated_vals[0]
-                case "inner_intensity":
-                    self.vals[8] = updated_vals[0]
-                case "outer_intensity":
-                    self.vals[9] = updated_vals[0]
+            if column == "xalign":
+                self.vals[2] = updated_vals[0]
+            elif column == "yalign":
+                self.vals[3] = updated_vals[0]
+            elif column == "focus":
+                self.vals[4] = updated_vals[0]
+            elif column == "pattern_id":
+                self.vals[5] = updated_vals[0]
+            elif column == "inner_intensity":
+                self.vals[8] = updated_vals[0]
+            elif column == "outer_intensity":
+                self.vals[9] = updated_vals[0]
             self.db.update_cell("[Chip Aligns]", column, updated_vals[0], row_val1=chip_id, row_val2=chipalign_id)
         else:
             self.vals = updated_vals

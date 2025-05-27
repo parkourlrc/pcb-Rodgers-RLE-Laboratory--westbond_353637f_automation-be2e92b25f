@@ -39,9 +39,8 @@ class Wires(dBAccess):
         ex: (wire_id, type_id, True)
         '''
         if column:
-            match column:
-                case "notabletear":
-                    self.vals[2] = updated_vals[0]
+            if column == "notabletear":
+                self.vals[2] = updated_vals[0]
             self.db.update_cell("Wires", column, updated_vals[0], row_val1=wire_id, row_val2=type_id)
         else:
             self.vals = updated_vals

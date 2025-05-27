@@ -37,7 +37,7 @@ class Chip(refCoord, dBAccess):
 
             self.vals = input_vals["initial_vals"]
         else:
-            # Initialize the reference coordinate system object   
+            # Initialize the reference coordinate system object
             self.ref_coord = refCoord(self.chip_file_path, self.ref_file_path)
             _, _, self.virt_or_x, self.virt_or_y = self.ref_coord.def_virt_origin()
 
@@ -111,17 +111,17 @@ class Chip(refCoord, dBAccess):
         ex: (chip_id, None, surface, xcorrect, ycorrect, errangle, False, False, False)
         '''
         if column:
-            match column:
-                case "description":
-                    self.vals[1] = updated_vals[0]
-                case "surface":
-                    self.vals[2] = updated_vals[0]
-                case "xcorrect":
-                    self.vals[3] = updated_vals[0]
-                case "ycorrect":
-                    self.vals[4] = updated_vals[0]
-                case "errangle":
-                    self.vals[5] = updated_vals[0]
+            if column == "description":
+                self.vals[1] = updated_vals[0]
+            elif column == "surface":
+                self.vals[2] = updated_vals[0]
+            elif column == "xcorrect":
+                self.vals[3] = updated_vals[0]
+            elif column == "ycorrect":
+                self.vals[4] = updated_vals[0]
+            elif column == "errangle":
+                self.vals[5] = updated_vals[0]
             self.db.update_cell("Chips", column, updated_vals[0], row_val1=chip_id)
         else:
             self.db.update_row("Chips", updated_vals, row_val1=chip_id)
+

@@ -39,21 +39,20 @@ class Pattern(dBAccess):
         ex: (pattern_id, 50, 50, 100, 100, 500, 15, 15, None)
         '''
         if column:
-            match column:
-                case "height":
-                    self.vals[1] = updated_vals[0]
-                case "width":
-                    self.vals[2] = updated_vals[0]
-                case "toleranceX":
-                    self.vals[3] = updated_vals[0]
-                case "toleranceY":
-                    self.vals[4] = updated_vals[0]
-                case "threshold":
-                    self.vals[5] = updated_vals[0]
-                case "innerIntensity":
-                    self.vals[6] = updated_vals[0]
-                case "outerIntensity":
-                    self.vals[7] = updated_vals[0]
+            if column == "height":
+                self.vals[1] = updated_vals[0]
+            elif column == "width":
+                self.vals[2] = updated_vals[0]
+            elif column == "toleranceX":
+                self.vals[3] = updated_vals[0]
+            elif column == "toleranceY":
+                self.vals[4] = updated_vals[0]
+            elif column == "threshold":
+                self.vals[5] = updated_vals[0]
+            elif column == "innerIntensity":
+                self.vals[6] = updated_vals[0]
+            elif column == "outerIntensity":
+                self.vals[7] = updated_vals[0]
             self.db.update_cell("Patterns", column, updated_vals[0], row_val1=pattern_id)
         else:
             self.vals = updated_vals
