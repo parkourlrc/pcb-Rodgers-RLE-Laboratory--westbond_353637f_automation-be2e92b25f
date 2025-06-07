@@ -45,11 +45,11 @@ def main():
         os.path.join(ucan_path, "ucanaccess-5.0.1.jar"),
         os.path.join(ucan_path, "lib", "hsqldb-2.5.0.jar"),
         os.path.join(ucan_path, "lib", "jackcess-3.0.1.jar"),
-        os.path.join(ucan_path, "lib", "jackcess-encrypt-3.0.0.jar"),
         os.path.join(ucan_path, "lib", "commons-lang3-3.8.1.jar"),
         os.path.join(ucan_path, "lib", "commons-logging-1.2.jar"),
     ]
     classpath = ":".join(jars)
+#        os.path.join(ucan_path, "lib", "jackcess-encrypt-3.0.0.jar"),
 
     if not jpype.isJVMStarted():
         jpype.startJVM(jvm_path, f"-Djava.class.path={classpath}")
