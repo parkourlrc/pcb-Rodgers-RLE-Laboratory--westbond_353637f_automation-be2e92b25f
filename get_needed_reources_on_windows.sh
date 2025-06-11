@@ -8,8 +8,8 @@ USER_HOME="$HOME"
 CODE_DIR="$USER_HOME/Code"
 
 # Download DBeaver if not already present
-if ! command -v dbeaver &> /dev/null; then
-    echo "Downloading DBeaver..."
+if [ ! -d "$USERPROFILE/AppData/Local/DBeaver" ] && [ ! -d "/c/Program Files/DBeaver" ]; then
+    echo "DBeaver not found, downloading..."
     curl -L -o "$CODE_DIR/dbeaver_installer.exe" https://dbeaver.io/files/dbeaver-ce-latest-x86_64-setup.exe
     echo "Please run the installer manually: $CODE_DIR/dbeaver_installer.exe"
 else
